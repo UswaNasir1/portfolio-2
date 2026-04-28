@@ -34,50 +34,64 @@ export const aboutText = {
   ]
 };
 
+// Skills — no ratings. Each skill carries a one-line note + lucide icon name.
 export const skills = [
   {
     category: "Frontend",
+    code: "~/frontend",
+    blurb: "Pixel-honest interfaces that feel obvious to use.",
     items: [
-      { name: "React", level: 95 },
-      { name: "TypeScript", level: 92 },
-      { name: "Next.js", level: 88 },
-      { name: "Tailwind CSS", level: 94 },
-      { name: "Redux / Zustand", level: 85 }
+      { name: "React", icon: "Atom", note: "Component-driven UIs at scale" },
+      { name: "TypeScript", icon: "FileCode2", note: "Types are docs that run" },
+      { name: "Next.js", icon: "Triangle", note: "SSR / RSC / Edge rendering" },
+      { name: "Tailwind CSS", icon: "Wind", note: "Design systems, fast" },
+      { name: "Framer Motion", icon: "Sparkles", note: "Choreographed motion" },
+      { name: "Zustand", icon: "Layers", note: "State without ceremony" }
     ]
   },
   {
     category: "Backend",
+    code: "~/backend",
+    blurb: "APIs and services that stay quiet under load.",
     items: [
-      { name: "Node.js", level: 90 },
-      { name: "Python / FastAPI", level: 88 },
-      { name: "PostgreSQL", level: 86 },
-      { name: "MongoDB", level: 80 },
-      { name: "GraphQL", level: 78 }
+      { name: "Node.js", icon: "Hexagon", note: "Event-driven services" },
+      { name: "Python", icon: "Snake", note: "FastAPI · Django · scripts" },
+      { name: "PostgreSQL", icon: "Database", note: "Indexes, CTEs, joins for breakfast" },
+      { name: "MongoDB", icon: "Leaf", note: "Document stores done right" },
+      { name: "GraphQL", icon: "Network", note: "Schemas as contracts" },
+      { name: "Redis", icon: "Zap", note: "Caches, queues, pub/sub" }
     ]
   },
   {
     category: "Cloud & DevOps",
+    code: "~/cloud",
+    blurb: "Reproducible infra. Boring deploys. Loud alerts.",
     items: [
-      { name: "AWS (EC2, S3, Lambda)", level: 84 },
-      { name: "Docker", level: 88 },
-      { name: "GitHub Actions", level: 82 },
-      { name: "Kubernetes", level: 70 },
-      { name: "Terraform", level: 68 }
+      { name: "AWS", icon: "Cloud", note: "EC2 · S3 · Lambda · RDS" },
+      { name: "Docker", icon: "Container", note: "Same image, every stage" },
+      { name: "GitHub Actions", icon: "GitBranch", note: "CI / CD pipelines" },
+      { name: "Kubernetes", icon: "Boxes", note: "Orchestrating workloads" },
+      { name: "Terraform", icon: "Mountain", note: "Infrastructure as code" },
+      { name: "Vercel", icon: "Triangle", note: "Frontend deploys, instant" }
     ]
   },
   {
     category: "Craft",
+    code: "~/craft",
+    blurb: "The non-negotiables that make work last.",
     items: [
-      { name: "System Design", level: 85 },
-      { name: "Testing (Jest, Pytest)", level: 90 },
-      { name: "Accessibility", level: 82 },
-      { name: "Performance", level: 86 }
+      { name: "System Design", icon: "Compass", note: "Trade-offs over trends" },
+      { name: "Testing", icon: "FlaskConical", note: "Jest · Pytest · Playwright" },
+      { name: "Accessibility", icon: "Accessibility", note: "WCAG-aware by default" },
+      { name: "Performance", icon: "Gauge", note: "Budgets, profiling, wins" },
+      { name: "Code Review", icon: "GitPullRequest", note: "Kind, specific, fast" },
+      { name: "Mentoring", icon: "Users", note: "Growing teammates" }
     ]
   }
 ];
 
 export const tools = [
-  "VS Code", "Figma", "Linear", "Notion", "Postman", "Vercel", "Sentry", "Datadog", "Supabase", "Stripe"
+  "VS Code", "Figma", "Linear", "Notion", "Postman", "Vercel", "Sentry", "Datadog", "Supabase", "Stripe", "Vim", "tmux"
 ];
 
 export const education = [

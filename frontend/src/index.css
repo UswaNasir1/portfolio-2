@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -9,8 +9,8 @@ body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f8f6f1;
-  color: #161616;
+  background-color: #0a0a0a;
+  color: #f4f1ea;
 }
 
 code, .mono {
@@ -28,8 +28,8 @@ code, .mono {
 
 /* Selection */
 ::selection {
-  background-color: #d4583a;
-  color: #f8f6f1;
+  background-color: #cdff00;
+  color: #0a0a0a;
 }
 
 /* Subtle grain overlay utility */
@@ -41,26 +41,26 @@ code, .mono {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
+  mix-blend-mode: overlay;
 }
 
 /* Smooth scroll */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background-color: #0a0a0a; }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #f0ede5; }
-::-webkit-scrollbar-thumb { background: #c8c2b3; border-radius: 6px; }
-::-webkit-scrollbar-thumb:hover { background: #a8a294; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #cdff00; }
 
 /* Marquee */
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-.animate-marquee { animation: marquee 30s linear infinite; }
+.animate-marquee { animation: marquee 40s linear infinite; }
 
 /* Reveal */
 @keyframes reveal-up {
@@ -69,9 +69,16 @@ html { scroll-behavior: smooth; }
 }
 .reveal-up { animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* Underline animation for links */
+/* Cursor blink */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.animate-blink { animation: blink 1.05s step-end infinite; }
+
+/* Underline animation for links — lime variant */
 .link-underline {
-  background-image: linear-gradient(#d4583a, #d4583a);
+  background-image: linear-gradient(#cdff00, #cdff00);
   background-size: 0% 1.5px;
   background-repeat: no-repeat;
   background-position: left bottom;
@@ -79,27 +86,36 @@ html { scroll-behavior: smooth; }
 }
 .link-underline:hover { background-size: 100% 1.5px; }
 
+.link-underline-dark {
+  background-image: linear-gradient(#0a0a0a, #0a0a0a);
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  transition: background-size 0.35s ease;
+}
+.link-underline-dark:hover { background-size: 100% 1.5px; }
+
 @layer base {
   :root {
-    --background: 42 33% 95%;
-    --foreground: 0 0% 9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 42 33% 95%;
-    --secondary: 42 20% 90%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 42 15% 88%;
-    --muted-foreground: 0 0% 35%;
-    --accent: 14 65% 50%;
-    --accent-foreground: 42 33% 95%;
+    --background: 0 0% 4%;
+    --foreground: 42 33% 95%;
+    --card: 0 0% 8%;
+    --card-foreground: 42 33% 95%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 42 33% 95%;
+    --primary: 70 100% 50%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 42 33% 95%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 42 10% 70%;
+    --accent: 70 100% 50%;
+    --accent-foreground: 0 0% 4%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 36 15% 82%;
-    --input: 36 15% 82%;
-    --ring: 14 65% 50%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 70 100% 50%;
     --radius: 0.5rem;
   }
 }

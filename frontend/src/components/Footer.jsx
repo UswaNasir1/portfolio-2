@@ -10,7 +10,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#f8f6f1] border-t border-[#161616]/12">
+    <footer className="bg-[#0a0a0a] text-[#f4f1ea] border-t border-[#f4f1ea]/10">
       <div className="container-x py-16 md:py-20">
         <div className="grid grid-cols-12 gap-y-12 md:gap-x-12">
           <div className="col-span-12 md:col-span-6">
@@ -27,13 +27,13 @@ const Footer = () => {
               </span>
               <ArrowUpRight
                 size={20}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-[#d4583a]"
+                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-[#cdff00]"
               />
             </a>
           </div>
 
           <div className="col-span-6 md:col-span-3">
-            <div className="font-mono text-[10px] uppercase tracking-widest text-[#161616]/45 mb-4">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-[#f4f1ea]/45 mb-4">
               Sitemap
             </div>
             <ul className="space-y-2.5">
@@ -41,7 +41,7 @@ const Footer = () => {
                 <li key={l.id}>
                   <button
                     onClick={() => scrollTo(l.id)}
-                    className="text-sm text-[#161616]/75 hover:text-[#d4583a] transition-colors"
+                    className="text-sm text-[#f4f1ea]/70 hover:text-[#cdff00] transition-colors"
                   >
                     {l.label}
                   </button>
@@ -51,27 +51,27 @@ const Footer = () => {
           </div>
 
           <div className="col-span-6 md:col-span-3">
-            <div className="font-mono text-[10px] uppercase tracking-widest text-[#161616]/45 mb-4">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-[#f4f1ea]/45 mb-4">
               Elsewhere
             </div>
             <ul className="space-y-2.5">
               <li>
-                <a href={profile.socials.github} target="_blank" rel="noreferrer" className="text-sm text-[#161616]/75 hover:text-[#d4583a] transition-colors">
+                <a href={profile.socials.github} target="_blank" rel="noreferrer" className="text-sm text-[#f4f1ea]/70 hover:text-[#cdff00] transition-colors">
                   GitHub
                 </a>
               </li>
               <li>
-                <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="text-sm text-[#161616]/75 hover:text-[#d4583a] transition-colors">
+                <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="text-sm text-[#f4f1ea]/70 hover:text-[#cdff00] transition-colors">
                   LinkedIn
                 </a>
               </li>
               <li>
-                <a href={profile.socials.twitter} target="_blank" rel="noreferrer" className="text-sm text-[#161616]/75 hover:text-[#d4583a] transition-colors">
+                <a href={profile.socials.twitter} target="_blank" rel="noreferrer" className="text-sm text-[#f4f1ea]/70 hover:text-[#cdff00] transition-colors">
                   Twitter / X
                 </a>
               </li>
               <li>
-                <a href={profile.resumeUrl} className="text-sm text-[#161616]/75 hover:text-[#d4583a] transition-colors">
+                <a href={profile.resumeUrl} className="text-sm text-[#f4f1ea]/70 hover:text-[#cdff00] transition-colors">
                   Résumé
                 </a>
               </li>
@@ -79,12 +79,13 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-16 pt-6 border-t border-[#161616]/10 flex items-center justify-between flex-wrap gap-4">
-          <span className="font-mono text-xs text-[#161616]/55">
+        <div className="mt-16 pt-6 border-t border-[#f4f1ea]/10 flex items-center justify-between flex-wrap gap-4">
+          <span className="font-mono text-xs text-[#f4f1ea]/55 flex items-center gap-2">
+            <span className="w-2 h-2 bg-[#cdff00]" />
             © {year} {profile.name}. Crafted with care.
           </span>
-          <span className="font-mono text-xs text-[#161616]/55">
-            Designed &amp; built in 2025
+          <span className="font-mono text-xs text-[#f4f1ea]/55">
+            Built &amp; designed in 2025
           </span>
         </div>
       </div>

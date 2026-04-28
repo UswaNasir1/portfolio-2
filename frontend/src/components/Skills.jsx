@@ -1,101 +1,144 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { skills, tools } from "../mock";
+import * as Icons from "lucide-react";
+import { ChevronRight } from "lucide-react";
+
+const getIcon = (name) => {
+  // Map non-existing icon names to fallbacks
+  const aliasMap = { Snake: "Code2" };
+  const lookup = aliasMap[name] || name;
+  const C = Icons[lookup];
+  return C || Icons.Sparkles;
+};
+
+const SkillCard = ({ item, index }) => {
+  const Icon = getIcon(item.icon);
+  return (
+    <div
+      className="group relative bracket-corners bg-[#0f0f0f] border border-[#f4f1ea]/8 p-6 md:p-7 hover-lift hover:border-[#cdff00]/40 cursor-default"
+      style={{ animationDelay: `${index * 60}ms` }}
+    >
+      {/* Top row: icon + index */}
+      <div className="flex items-start justify-between mb-8">
+        <div className="w-12 h-12 rounded-lg bg-[#1a1a1a] flex items-center justify-center group-hover:bg-[#cdff00] transition-colors duration-300">
+          <Icon size={20} className="text-[#f4f1ea] group-hover:text-[#0a0a0a] transition-colors" strokeWidth={1.6} />
+        </div>
+        <span className="font-mono text-[10px] text-[#f4f1ea]/35 mt-2">
+          0{index + 1}
+        </span>
+      </div>
+
+      {/* Skill name */}
+      <h4 className="font-display text-xl md:text-2xl font-semibold tracking-tight mb-2 text-[#f4f1ea]">
+        {item.name}
+      </h4>
+
+      {/* Description */}
+      <p className="text-sm text-[#f4f1ea]/55 leading-relaxed">
+        {item.note}
+      </p>
+
+      {/* Bottom hover indicator */}
+      <div className="mt-6 pt-4 border-t border-[#f4f1ea]/8 flex items-center justify-between">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-[#f4f1ea]/35 group-hover:text-[#cdff00] transition-colors">
+          ready
+        </span>
+        <ChevronRight size={14} className="text-[#f4f1ea]/25 group-hover:text-[#cdff00] group-hover:translate-x-1 transition-all" />
+      </div>
+    </div>
+  );
+};
 
 const Skills = () => {
   const [active, setActive] = useState(skills[0].category);
-  const [visible, setVisible] = useState(false);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setVisible(true);
-      },
-      { threshold: 0.2 }
-    );
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, []);
-
   const activeGroup = skills.find((s) => s.category === active);
 
   return (
-    <section id="skills" className="section-padding bg-[#f8f6f1] relative" ref={ref}>
-      <div className="container-x">
-        <div className="grid grid-cols-12 gap-y-10 md:gap-x-12 items-start">
-          <div className="col-span-12 md:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#d4583a] mb-6">
-              — 02 / Skills
+    <section id="skills" className="section-padding bg-[#0a0a0a] text-[#f4f1ea] relative grain overflow-hidden">
+      {/* Lime corner accent */}
+      <div className="absolute top-0 right-0 w-px h-32 bg-gradient-to-b from-[#cdff00] to-transparent pointer-events-none" />
+
+      <div className="container-x relative">
+        {/* Header */}
+        <div className="grid grid-cols-12 gap-y-10 md:gap-x-12 items-end mb-14 md:mb-20">
+          <div className="col-span-12 md:col-span-7">
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#cdff00] mb-6">
+              <span className="text-[#f4f1ea]/40">[ 02 ]</span> &nbsp;—&nbsp; Skills
             </p>
-            <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
+            <h2 className="font-display text-4xl md:text-6xl font-semibold leading-[1] tracking-tight">
               The toolbox —<br />
               <span className="italic font-light">honed, opinionated.</span>
             </h2>
-            <p className="mt-6 text-[#161616]/70 text-base leading-relaxed max-w-md">
-              Five years in, I've narrowed down to a stack I trust to ship
-              fast and maintain calmly. Pick a category to see the details.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-2">
-              {skills.map((s) => (
-                <button
-                  key={s.category}
-                  onClick={() => setActive(s.category)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium border transition-all duration-300 ${
-                    active === s.category
-                      ? "bg-[#161616] text-[#f8f6f1] border-[#161616]"
-                      : "bg-transparent text-[#161616]/70 border-[#161616]/20 hover:border-[#161616]/60"
-                  }`}
-                >
-                  {s.category}
-                </button>
-              ))}
-            </div>
           </div>
+          <div className="col-span-12 md:col-span-5">
+            <p className="text-base text-[#f4f1ea]/65 leading-relaxed max-w-md md:ml-auto">
+              Five years in, I've narrowed down to a stack I trust to ship fast and maintain calmly. Pick a domain to peek inside.
+            </p>
+          </div>
+        </div>
 
-          <div className="col-span-12 md:col-span-7">
-            <div className="bg-white border border-[#161616]/8 rounded-2xl p-7 md:p-10 shadow-[0_1px_2px_rgba(22,22,22,0.04)]">
-              <div className="flex items-baseline justify-between mb-8">
-                <h3 className="font-display text-2xl font-semibold">{activeGroup.category}</h3>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#161616]/45">
-                  {activeGroup.items.length} skills
-                </span>
-              </div>
-              <ul className="space-y-6">
-                {activeGroup.items.map((item, i) => (
-                  <li key={item.name}>
-                    <div className="flex items-baseline justify-between mb-2">
-                      <span className="font-medium text-[#161616]">{item.name}</span>
-                      <span className="font-mono text-xs text-[#161616]/50">{item.level}%</span>
-                    </div>
-                    <div className="skill-bar">
-                      <div
-                        className="skill-bar-fill"
-                        style={{
-                          width: visible ? `${item.level}%` : "0%",
-                          transitionDelay: `${i * 90}ms`,
-                        }}
-                      />
-                    </div>
-                  </li>
-                ))}
-              </ul>
+        {/* Tabs */}
+        <div className="flex flex-wrap gap-2 mb-10 md:mb-12">
+          {skills.map((s) => (
+            <button
+              key={s.category}
+              onClick={() => setActive(s.category)}
+              className={`px-5 py-2.5 rounded-full text-sm font-medium border transition-all duration-300 font-mono ${
+                active === s.category
+                  ? "bg-[#cdff00] text-[#0a0a0a] border-[#cdff00]"
+                  : "bg-transparent text-[#f4f1ea]/65 border-[#f4f1ea]/15 hover:border-[#cdff00]/50 hover:text-[#f4f1ea]"
+              }`}
+            >
+              {s.category}
+              <span className="ml-2 opacity-60">[{s.items.length}]</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Active category meta strip */}
+        <div className="flex items-baseline justify-between flex-wrap gap-3 mb-8 pb-6 border-b border-[#f4f1ea]/10">
+          <div className="flex items-baseline gap-4">
+            <span className="font-mono text-xs text-[#cdff00]">{activeGroup.code}</span>
+            <span className="text-sm text-[#f4f1ea]/65 hidden sm:inline">{activeGroup.blurb}</span>
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-widest text-[#f4f1ea]/45">
+            {activeGroup.items.length} skills
+          </span>
+        </div>
+
+        {/* Cards grid */}
+        <div
+          key={active}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5"
+        >
+          {activeGroup.items.map((item, idx) => (
+            <div key={item.name} className="reveal-up" style={{ animationDelay: `${idx * 70}ms` }}>
+              <SkillCard item={item} index={idx} />
             </div>
+          ))}
+        </div>
 
-            <div className="mt-10">
-              <div className="font-mono text-xs uppercase tracking-widest text-[#161616]/45 mb-4">
-                Daily drivers
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {tools.map((t) => (
-                  <span
-                    key={t}
-                    className="px-3 py-1.5 rounded-md text-xs font-medium bg-[#f0ede5] text-[#161616]/75 border border-[#161616]/8 hover:border-[#d4583a]/40 hover:text-[#161616] transition-colors"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
+        {/* Tools marquee */}
+        <div className="mt-20 md:mt-24 pt-10 border-t border-[#f4f1ea]/10">
+          <div className="flex items-center gap-4 mb-6">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-[#f4f1ea]/45">
+              Daily drivers
+            </span>
+            <span className="flex-1 h-px bg-[#f4f1ea]/10" />
+          </div>
+          <div className="relative overflow-hidden"
+               style={{ maskImage: "linear-gradient(90deg, transparent, black 10%, black 90%, transparent)",
+                        WebkitMaskImage: "linear-gradient(90deg, transparent, black 10%, black 90%, transparent)" }}>
+            <div className="flex gap-6 md:gap-10 animate-marquee whitespace-nowrap w-max">
+              {[...tools, ...tools].map((t, i) => (
+                <span
+                  key={`${t}-${i}`}
+                  className="font-display text-2xl md:text-4xl font-semibold tracking-tight text-[#f4f1ea]/40 hover:text-[#cdff00] transition-colors"
+                >
+                  {t}
+                  <span className="text-[#cdff00] mx-3 md:mx-5">/</span>
+                </span>
+              ))}
             </div>
           </div>
         </div>

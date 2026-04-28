@@ -12,7 +12,7 @@ import { Toaster } from "./components/ui/sonner";
 
 const Portfolio = () => {
   return (
-    <div className="min-h-screen bg-[#f8f6f1] text-[#161616]">
+    <div className="min-h-screen bg-[#0a0a0a] text-[#f4f1ea]">
       <Header />
       <main>
         <Hero />
