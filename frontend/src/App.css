@@ -1,0 +1,80 @@
+/* Page-level utilities for the portfolio */
+.section-padding {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-x {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Hover lift */
+.hover-lift {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Accent button */
+.btn-accent {
+  background-color: #d4583a;
+  color: #f8f6f1;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.btn-accent:hover {
+  background-color: #b8472d;
+}
+.btn-accent:active {
+  transform: scale(0.98);
+}
+
+.btn-outline-dark {
+  background-color: transparent;
+  color: #161616;
+  border: 1.5px solid #161616;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.btn-outline-dark:hover {
+  background-color: #161616;
+  color: #f8f6f1;
+}
+
+/* Skill bar fill */
+.skill-bar {
+  height: 4px;
+  background-color: rgba(22, 22, 22, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  background-color: #161616;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skill-bar-dark {
+  background-color: rgba(248, 246, 241, 0.12);
+}
+.skill-bar-dark .skill-bar-fill {
+  background-color: #d4583a;
+}
