@@ -48,8 +48,8 @@ const Header = () => {
           className="font-mono text-sm font-semibold tracking-tight flex items-center gap-2 text-[#f4f1ea]"
           aria-label="Home"
         >
-          <span className="inline-block w-2.5 h-2.5 bg-[#cdff00]" />
-          <span>uswa<span className="text-[#cdff00]">.</span>dev</span>
+          <span className="inline-block w-2.5 h-2.5 bg-[#a01d3f]" />
+          <span>uswa<span className="text-[#a01d3f]">.</span>dev</span>
         </button>
 
         <nav className="hidden md:flex items-center gap-9">
@@ -61,7 +61,7 @@ const Header = () => {
                 active === link.id ? "text-[#f4f1ea]" : "text-[#f4f1ea]/55 hover:text-[#f4f1ea]"
               }`}
             >
-              <span className="font-mono text-[10px] text-[#cdff00]/70">0{i + 1}</span>
+              <span className="font-mono text-[10px] text-[#a01d3f]/70">0{i + 1}</span>
               {link.label}
             </button>
           ))}
@@ -93,7 +93,7 @@ const Header = () => {
                 key={link.id}
                 onClick={() => handleNav(link.id)}
                 className={`text-left py-3 text-base font-medium ${
-                  active === link.id ? "text-[#cdff00]" : "text-[#f4f1ea]"
+                  active === link.id ? "text-[#a01d3f]" : "text-[#f4f1ea]"
                 }`}
               >
                 {link.label}

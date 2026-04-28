@@ -15,12 +15,12 @@ const SkillCard = ({ item, index }) => {
   const Icon = getIcon(item.icon);
   return (
     <div
-      className="group relative bracket-corners bg-[#0f0f0f] border border-[#f4f1ea]/8 p-6 md:p-7 hover-lift hover:border-[#cdff00]/40 cursor-default"
+      className="group relative bracket-corners bg-[#0f0f0f] border border-[#f4f1ea]/8 p-6 md:p-7 hover-lift hover:border-[#a01d3f]/40 cursor-default"
       style={{ animationDelay: `${index * 60}ms` }}
     >
       {/* Top row: icon + index */}
       <div className="flex items-start justify-between mb-8">
-        <div className="w-12 h-12 rounded-lg bg-[#1a1a1a] flex items-center justify-center group-hover:bg-[#cdff00] transition-colors duration-300">
+        <div className="w-12 h-12 rounded-lg bg-[#1a1a1a] flex items-center justify-center group-hover:bg-[#a01d3f] transition-colors duration-300">
           <Icon size={20} className="text-[#f4f1ea] group-hover:text-[#0a0a0a] transition-colors" strokeWidth={1.6} />
         </div>
         <span className="font-mono text-[10px] text-[#f4f1ea]/35 mt-2">
@@ -40,10 +40,10 @@ const SkillCard = ({ item, index }) => {
 
       {/* Bottom hover indicator */}
       <div className="mt-6 pt-4 border-t border-[#f4f1ea]/8 flex items-center justify-between">
-        <span className="font-mono text-[10px] uppercase tracking-widest text-[#f4f1ea]/35 group-hover:text-[#cdff00] transition-colors">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-[#f4f1ea]/35 group-hover:text-[#a01d3f] transition-colors">
           ready
         </span>
-        <ChevronRight size={14} className="text-[#f4f1ea]/25 group-hover:text-[#cdff00] group-hover:translate-x-1 transition-all" />
+        <ChevronRight size={14} className="text-[#f4f1ea]/25 group-hover:text-[#a01d3f] group-hover:translate-x-1 transition-all" />
       </div>
     </div>
   );
@@ -56,13 +56,13 @@ const Skills = () => {
   return (
     <section id="skills" className="section-padding bg-[#0a0a0a] text-[#f4f1ea] relative grain overflow-hidden">
       {/* Lime corner accent */}
-      <div className="absolute top-0 right-0 w-px h-32 bg-gradient-to-b from-[#cdff00] to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-0 w-px h-32 bg-gradient-to-b from-[#a01d3f] to-transparent pointer-events-none" />
 
       <div className="container-x relative">
         {/* Header */}
         <div className="grid grid-cols-12 gap-y-10 md:gap-x-12 items-end mb-14 md:mb-20">
           <div className="col-span-12 md:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#cdff00] mb-6">
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#a01d3f] mb-6">
               <span className="text-[#f4f1ea]/40">[ 02 ]</span> &nbsp;—&nbsp; Skills
             </p>
             <h2 className="font-display text-4xl md:text-6xl font-semibold leading-[1] tracking-tight">
@@ -85,8 +85,8 @@ const Skills = () => {
               onClick={() => setActive(s.category)}
               className={`px-5 py-2.5 rounded-full text-sm font-medium border transition-all duration-300 font-mono ${
                 active === s.category
-                  ? "bg-[#cdff00] text-[#0a0a0a] border-[#cdff00]"
-                  : "bg-transparent text-[#f4f1ea]/65 border-[#f4f1ea]/15 hover:border-[#cdff00]/50 hover:text-[#f4f1ea]"
+                  ? "bg-[#a01d3f] text-[#0a0a0a] border-[#a01d3f]"
+                  : "bg-transparent text-[#f4f1ea]/65 border-[#f4f1ea]/15 hover:border-[#a01d3f]/50 hover:text-[#f4f1ea]"
               }`}
             >
               {s.category}
@@ -98,7 +98,7 @@ const Skills = () => {
         {/* Active category meta strip */}
         <div className="flex items-baseline justify-between flex-wrap gap-3 mb-8 pb-6 border-b border-[#f4f1ea]/10">
           <div className="flex items-baseline gap-4">
-            <span className="font-mono text-xs text-[#cdff00]">{activeGroup.code}</span>
+            <span className="font-mono text-xs text-[#a01d3f]">{activeGroup.code}</span>
             <span className="text-sm text-[#f4f1ea]/65 hidden sm:inline">{activeGroup.blurb}</span>
           </div>
           <span className="font-mono text-[10px] uppercase tracking-widest text-[#f4f1ea]/45">
@@ -133,10 +133,10 @@ const Skills = () => {
               {[...tools, ...tools].map((t, i) => (
                 <span
                   key={`${t}-${i}`}
-                  className="font-display text-2xl md:text-4xl font-semibold tracking-tight text-[#f4f1ea]/40 hover:text-[#cdff00] transition-colors"
+                  className="font-display text-2xl md:text-4xl font-semibold tracking-tight text-[#f4f1ea]/40 hover:text-[#a01d3f] transition-colors"
                 >
                   {t}
-                  <span className="text-[#cdff00] mx-3 md:mx-5">/</span>
+                  <span className="text-[#a01d3f] mx-3 md:mx-5">/</span>
                 </span>
               ))}
             </div>

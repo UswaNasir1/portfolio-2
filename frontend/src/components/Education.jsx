@@ -26,7 +26,7 @@ const Education = () => {
               return (
                 <li key={e.id} className="relative">
                   {/* Dot with lime ring on hover */}
-                  <span className="absolute left-4 md:left-1/2 -translate-x-1/2 top-2 w-3 h-3 rounded-full bg-[#0a0a0a] ring-4 ring-[#f4f1ea] outline outline-2 outline-[#cdff00]" />
+                  <span className="absolute left-4 md:left-1/2 -translate-x-1/2 top-2 w-3 h-3 rounded-full bg-[#0a0a0a] ring-4 ring-[#f4f1ea] outline outline-2 outline-[#a01d3f]" />
 
                   <div className={`md:grid md:grid-cols-2 md:gap-12 ${onLeft ? "" : "md:[&>*:first-child]:order-2"}`}>
                     <div className={`pl-12 md:pl-0 ${onLeft ? "md:text-right md:pr-12" : "md:pl-12"}`}>
@@ -47,12 +47,12 @@ const Education = () => {
                     </div>
 
                     <div className={`mt-5 md:mt-0 pl-12 md:pl-0 ${onLeft ? "md:pl-12" : "md:pr-12"}`}>
-                      <div className="bg-[#0a0a0a] text-[#f4f1ea] border border-[#0a0a0a] rounded-xl p-6 hover-lift hover:border-[#cdff00]">
+                      <div className="bg-[#0a0a0a] text-[#f4f1ea] border border-[#0a0a0a] rounded-xl p-6 hover-lift hover:border-[#a01d3f]">
                         <p className="text-sm leading-relaxed text-[#f4f1ea]/80">{e.description}</p>
                         <ul className="mt-5 space-y-2">
                           {e.achievements.map((a) => (
                             <li key={a} className="flex items-start gap-2 text-sm text-[#f4f1ea]/85">
-                              <Award size={14} className="mt-[3px] text-[#cdff00] shrink-0" />
+                              <Award size={14} className="mt-[3px] text-[#a01d3f] shrink-0" />
                               <span>{a}</span>
                             </li>
                           ))}

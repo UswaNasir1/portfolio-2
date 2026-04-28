@@ -30,12 +30,12 @@ const Contact = () => {
     <section id="contact" className="section-padding bg-[#0a0a0a] text-[#f4f1ea] relative grain overflow-hidden">
       {/* Lime glow blob */}
       <div className="absolute -bottom-40 -left-40 w-[600px] h-[600px] rounded-full pointer-events-none"
-           style={{ background: "radial-gradient(circle, rgba(205,255,0,0.07) 0%, transparent 70%)" }} />
+           style={{ background: "radial-gradient(circle, rgba(160, 29, 63,0.07) 0%, transparent 70%)" }} />
 
       <div className="container-x relative">
         <div className="grid grid-cols-12 gap-y-14 md:gap-x-12">
           <div className="col-span-12 md:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#cdff00] mb-6">
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#a01d3f] mb-6">
               <span className="text-[#f4f1ea]/40">[ 04 ]</span> &nbsp;—&nbsp; Contact
             </p>
             <h2 className="font-display text-4xl md:text-6xl font-semibold leading-[0.95] tracking-tight">
@@ -48,7 +48,7 @@ const Contact = () => {
 
             <div className="mt-10 space-y-5">
               <a href={`mailto:${profile.email}`} className="flex items-center gap-4 group">
-                <span className="w-10 h-10 rounded-full bg-[#f4f1ea]/8 flex items-center justify-center group-hover:bg-[#cdff00] transition-colors">
+                <span className="w-10 h-10 rounded-full bg-[#f4f1ea]/8 flex items-center justify-center group-hover:bg-[#a01d3f] transition-colors">
                   <Mail size={16} className="group-hover:text-[#0a0a0a] transition-colors" />
                 </span>
                 <div>
@@ -57,7 +57,7 @@ const Contact = () => {
                 </div>
               </a>
               <a href={`tel:${profile.phone}`} className="flex items-center gap-4 group">
-                <span className="w-10 h-10 rounded-full bg-[#f4f1ea]/8 flex items-center justify-center group-hover:bg-[#cdff00] transition-colors">
+                <span className="w-10 h-10 rounded-full bg-[#f4f1ea]/8 flex items-center justify-center group-hover:bg-[#a01d3f] transition-colors">
                   <Phone size={16} className="group-hover:text-[#0a0a0a] transition-colors" />
                 </span>
                 <div>
@@ -77,13 +77,13 @@ const Contact = () => {
             </div>
 
             <div className="mt-10 flex gap-4">
-              <a href={profile.socials.github} aria-label="GitHub" className="w-10 h-10 rounded-full border border-[#f4f1ea]/15 flex items-center justify-center hover:bg-[#cdff00] hover:border-[#cdff00] hover:text-[#0a0a0a] transition-colors">
+              <a href={profile.socials.github} aria-label="GitHub" className="w-10 h-10 rounded-full border border-[#f4f1ea]/15 flex items-center justify-center hover:bg-[#a01d3f] hover:border-[#a01d3f] hover:text-[#0a0a0a] transition-colors">
                 <Github size={16} />
               </a>
-              <a href={profile.socials.linkedin} aria-label="LinkedIn" className="w-10 h-10 rounded-full border border-[#f4f1ea]/15 flex items-center justify-center hover:bg-[#cdff00] hover:border-[#cdff00] hover:text-[#0a0a0a] transition-colors">
+              <a href={profile.socials.linkedin} aria-label="LinkedIn" className="w-10 h-10 rounded-full border border-[#f4f1ea]/15 flex items-center justify-center hover:bg-[#a01d3f] hover:border-[#a01d3f] hover:text-[#0a0a0a] transition-colors">
                 <Linkedin size={16} />
               </a>
-              <a href={profile.socials.twitter} aria-label="Twitter" className="w-10 h-10 rounded-full border border-[#f4f1ea]/15 flex items-center justify-center hover:bg-[#cdff00] hover:border-[#cdff00] hover:text-[#0a0a0a] transition-colors">
+              <a href={profile.socials.twitter} aria-label="Twitter" className="w-10 h-10 rounded-full border border-[#f4f1ea]/15 flex items-center justify-center hover:bg-[#a01d3f] hover:border-[#a01d3f] hover:text-[#0a0a0a] transition-colors">
                 <Twitter size={16} />
               </a>
             </div>
@@ -102,7 +102,7 @@ const Contact = () => {
                     value={form.name}
                     onChange={handleChange}
                     placeholder="Jane Doe"
-                    className="w-full bg-transparent border-b border-[#f4f1ea]/20 py-3 text-[#f4f1ea] placeholder:text-[#f4f1ea]/30 focus:outline-none focus:border-[#cdff00] transition-colors"
+                    className="w-full bg-transparent border-b border-[#f4f1ea]/20 py-3 text-[#f4f1ea] placeholder:text-[#f4f1ea]/30 focus:outline-none focus:border-[#a01d3f] transition-colors"
                   />
                 </div>
                 <div>
@@ -116,7 +116,7 @@ const Contact = () => {
                     value={form.email}
                     onChange={handleChange}
                     placeholder="jane@studio.com"
-                    className="w-full bg-transparent border-b border-[#f4f1ea]/20 py-3 text-[#f4f1ea] placeholder:text-[#f4f1ea]/30 focus:outline-none focus:border-[#cdff00] transition-colors"
+                    className="w-full bg-transparent border-b border-[#f4f1ea]/20 py-3 text-[#f4f1ea] placeholder:text-[#f4f1ea]/30 focus:outline-none focus:border-[#a01d3f] transition-colors"
                   />
                 </div>
               </div>
@@ -130,7 +130,7 @@ const Contact = () => {
                   value={form.subject}
                   onChange={handleChange}
                   placeholder="A new product idea"
-                  className="w-full bg-transparent border-b border-[#f4f1ea]/20 py-3 text-[#f4f1ea] placeholder:text-[#f4f1ea]/30 focus:outline-none focus:border-[#cdff00] transition-colors"
+                  className="w-full bg-transparent border-b border-[#f4f1ea]/20 py-3 text-[#f4f1ea] placeholder:text-[#f4f1ea]/30 focus:outline-none focus:border-[#a01d3f] transition-colors"
                 />
               </div>
               <div className="mt-5">
@@ -144,7 +144,7 @@ const Contact = () => {
                   onChange={handleChange}
                   rows={5}
                   placeholder="Tell me a bit about timelines, scope, and what success looks like."
-                  className="w-full bg-transparent border-b border-[#f4f1ea]/20 py-3 text-[#f4f1ea] placeholder:text-[#f4f1ea]/30 focus:outline-none focus:border-[#cdff00] transition-colors resize-none"
+                  className="w-full bg-transparent border-b border-[#f4f1ea]/20 py-3 text-[#f4f1ea] placeholder:text-[#f4f1ea]/30 focus:outline-none focus:border-[#a01d3f] transition-colors resize-none"
                 />
               </div>
 

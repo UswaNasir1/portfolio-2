@@ -37,14 +37,14 @@
 
 /* Lime button (used on dark) */
 .btn-lime {
-  background-color: #cdff00;
+  background-color: #a01d3f;
   color: #0a0a0a;
   transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 0 0 0 rgba(205, 255, 0, 0);
+  box-shadow: 0 0 0 0 rgba(160, 29, 63, 0);
 }
 .btn-lime:hover {
-  background-color: #b8e600;
-  box-shadow: 0 0 0 8px rgba(205, 255, 0, 0.18);
+  background-color: #861732;
+  box-shadow: 0 0 0 8px rgba(160, 29, 63, 0.18);
 }
 .btn-lime:active { transform: scale(0.98); }
 
@@ -83,7 +83,7 @@
   position: absolute;
   width: 14px;
   height: 14px;
-  border-color: #cdff00;
+  border-color: #a01d3f;
   border-style: solid;
   border-width: 0;
   opacity: 0;
@@ -109,5 +109,5 @@
 
 /* Glow */
 .lime-glow:hover {
-  box-shadow: 0 0 0 1px #cdff00, 0 8px 32px -12px rgba(205, 255, 0, 0.5);
+  box-shadow: 0 0 0 1px #a01d3f, 0 8px 32px -12px rgba(160, 29, 63, 0.5);
 }

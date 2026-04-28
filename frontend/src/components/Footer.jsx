@@ -27,7 +27,7 @@ const Footer = () => {
               </span>
               <ArrowUpRight
                 size={20}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-[#cdff00]"
+                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-[#a01d3f]"
               />
             </a>
           </div>
@@ -41,7 +41,7 @@ const Footer = () => {
                 <li key={l.id}>
                   <button
                     onClick={() => scrollTo(l.id)}
-                    className="text-sm text-[#f4f1ea]/70 hover:text-[#cdff00] transition-colors"
+                    className="text-sm text-[#f4f1ea]/70 hover:text-[#a01d3f] transition-colors"
                   >
                     {l.label}
                   </button>
@@ -56,22 +56,22 @@ const Footer = () => {
             </div>
             <ul className="space-y-2.5">
               <li>
-                <a href={profile.socials.github} target="_blank" rel="noreferrer" className="text-sm text-[#f4f1ea]/70 hover:text-[#cdff00] transition-colors">
+                <a href={profile.socials.github} target="_blank" rel="noreferrer" className="text-sm text-[#f4f1ea]/70 hover:text-[#a01d3f] transition-colors">
                   GitHub
                 </a>
               </li>
               <li>
-                <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="text-sm text-[#f4f1ea]/70 hover:text-[#cdff00] transition-colors">
+                <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="text-sm text-[#f4f1ea]/70 hover:text-[#a01d3f] transition-colors">
                   LinkedIn
                 </a>
               </li>
               <li>
-                <a href={profile.socials.twitter} target="_blank" rel="noreferrer" className="text-sm text-[#f4f1ea]/70 hover:text-[#cdff00] transition-colors">
+                <a href={profile.socials.twitter} target="_blank" rel="noreferrer" className="text-sm text-[#f4f1ea]/70 hover:text-[#a01d3f] transition-colors">
                   Twitter / X
                 </a>
               </li>
               <li>
-                <a href={profile.resumeUrl} className="text-sm text-[#f4f1ea]/70 hover:text-[#cdff00] transition-colors">
+                <a href={profile.resumeUrl} className="text-sm text-[#f4f1ea]/70 hover:text-[#a01d3f] transition-colors">
                   Résumé
                 </a>
               </li>
@@ -81,7 +81,7 @@ const Footer = () => {
 
         <div className="mt-16 pt-6 border-t border-[#f4f1ea]/10 flex items-center justify-between flex-wrap gap-4">
           <span className="font-mono text-xs text-[#f4f1ea]/55 flex items-center gap-2">
-            <span className="w-2 h-2 bg-[#cdff00]" />
+            <span className="w-2 h-2 bg-[#a01d3f]" />
             © {year} {profile.name}. Crafted with care.
           </span>
           <span className="font-mono text-xs text-[#f4f1ea]/55">

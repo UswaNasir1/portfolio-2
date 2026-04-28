@@ -28,7 +28,7 @@ code, .mono {
 
 /* Selection */
 ::selection {
-  background-color: #cdff00;
+  background-color: #a01d3f;
   color: #0a0a0a;
 }
 
@@ -53,7 +53,7 @@ html { scroll-behavior: smooth; background-color: #0a0a0a; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: #0a0a0a; }
 ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 6px; }
-::-webkit-scrollbar-thumb:hover { background: #cdff00; }
+::-webkit-scrollbar-thumb:hover { background: #a01d3f; }
 
 /* Marquee */
 @keyframes marquee {
@@ -78,7 +78,7 @@ html { scroll-behavior: smooth; background-color: #0a0a0a; }
 
 /* Underline animation for links — lime variant */
 .link-underline {
-  background-image: linear-gradient(#cdff00, #cdff00);
+  background-image: linear-gradient(#a01d3f, #a01d3f);
   background-size: 0% 1.5px;
   background-repeat: no-repeat;
   background-position: left bottom;
@@ -103,19 +103,19 @@ html { scroll-behavior: smooth; background-color: #0a0a0a; }
     --card-foreground: 42 33% 95%;
     --popover: 0 0% 8%;
     --popover-foreground: 42 33% 95%;
-    --primary: 70 100% 50%;
+    --primary: 344 69% 37%;
     --primary-foreground: 0 0% 4%;
     --secondary: 0 0% 12%;
     --secondary-foreground: 42 33% 95%;
     --muted: 0 0% 14%;
     --muted-foreground: 42 10% 70%;
-    --accent: 70 100% 50%;
+    --accent: 344 69% 37%;
     --accent-foreground: 0 0% 4%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 16%;
     --input: 0 0% 16%;
-    --ring: 70 100% 50%;
+    --ring: 344 69% 37%;
     --radius: 0.5rem;
   }
 }

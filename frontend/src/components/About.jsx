@@ -50,7 +50,7 @@ const About = () => {
                   className="bg-[#f4f1ea] p-7 hover:bg-[#0a0a0a] hover:text-[#f4f1ea] transition-colors duration-300 group"
                 >
                   <div className="flex items-center gap-2 mb-3">
-                    <Sparkles size={14} className="text-[#0a0a0a] group-hover:text-[#cdff00] transition-colors" />
+                    <Sparkles size={14} className="text-[#0a0a0a] group-hover:text-[#a01d3f] transition-colors" />
                     <span className="font-display text-lg font-medium">{v.label}</span>
                   </div>
                   <p className="text-sm leading-relaxed opacity-75">{v.desc}</p>
@@ -61,7 +61,7 @@ const About = () => {
             <div className="mt-12 flex flex-wrap items-center gap-4">
               <a
                 href={profile.resumeUrl}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-[#0a0a0a] text-[#f4f1ea] hover:bg-[#cdff00] hover:text-[#0a0a0a] transition-colors duration-300"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-[#0a0a0a] text-[#f4f1ea] hover:bg-[#a01d3f] hover:text-[#0a0a0a] transition-colors duration-300"
               >
                 Download résumé
                 <ArrowUpRight size={15} />
