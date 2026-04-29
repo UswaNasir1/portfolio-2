@@ -69,7 +69,7 @@ const Hero = () => {
             <h1 className="font-display text-[12vw] md:text-[8.5vw] lg:text-[7.2rem] font-semibold leading-[0.95] tracking-tight">
               {profile.name.split(" ")[0]}
               <br />
-              <span className="italic font-light">{profile.name.split(" ")[1]}</span>
+              <span className="italic font-light bg-gradient-to-r from-[#a01d3f] via-[#d44a6a] to-[#f4f1ea] bg-clip-text text-transparent">{profile.name.split(" ")[1]}</span>
               <span className="text-[#a01d3f] animate-blink">_</span>
             </h1>
           </div>

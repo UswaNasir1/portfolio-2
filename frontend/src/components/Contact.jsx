@@ -63,7 +63,7 @@ const Contact = () => {
             </p>
             <h2 className="font-display text-4xl md:text-6xl font-semibold leading-[0.95] tracking-tight">
               Have a project?<br />
-              <span className="italic font-light">Let's make it real.</span>
+              <span className="italic font-light bg-gradient-to-r from-[#a01d3f] via-[#d44a6a] to-[#f4f1ea] bg-clip-text text-transparent">Let's make it real.</span>
             </h2>
             <p className="mt-6 text-[#f4f1ea]/65 text-base leading-relaxed max-w-md">
               Whether it's a new product, a stuck migration, or a code review you've been putting off — I'd love to hear about it.

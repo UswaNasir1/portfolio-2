@@ -16,7 +16,7 @@ const Footer = () => {
           <div className="col-span-12 md:col-span-6">
             <h3 className="font-display text-4xl md:text-6xl font-semibold leading-[0.95] tracking-tight">
               Let's build<br />
-              <span className="italic font-light">something good.</span>
+              <span className="italic font-light bg-gradient-to-r from-[#a01d3f] via-[#d44a6a] to-[#f4f1ea] bg-clip-text text-transparent">something good.</span>
             </h3>
             <a
               href={`mailto:${profile.email}`}
