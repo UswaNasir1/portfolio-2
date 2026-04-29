@@ -119,8 +119,8 @@ const Hero = () => {
         <div className="mt-20 md:mt-28 grid grid-cols-3 gap-6 md:gap-12 reveal-up" style={{ animationDelay: "420ms" }}>
           {[
             { value: `${profile.yearsExperience}+`, label: "Years building software" },
-            { value: profile.shippedProjects, label: "Products shipped" },
-            { value: profile.happyClients, label: "Teams collaborated with" },
+            { value: profile.rolesShipped, label: "Engineering roles shipped" },
+            { value: profile.perfGains, label: "Average performance wins" },
           ].map((s) => (
             <div key={s.label} className="border-t border-[#f4f1ea]/15 pt-5">
               <div className="font-display text-3xl md:text-5xl font-semibold tracking-tight">

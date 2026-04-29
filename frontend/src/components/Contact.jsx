@@ -36,7 +36,7 @@ const Contact = () => {
         <div className="grid grid-cols-12 gap-y-14 md:gap-x-12">
           <div className="col-span-12 md:col-span-5">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#a01d3f] mb-6">
-              <span className="text-[#f4f1ea]/40">[ 04 ]</span> &nbsp;—&nbsp; Contact
+              <span className="text-[#f4f1ea]/40">[ 05 ]</span> &nbsp;—&nbsp; Contact
             </p>
             <h2 className="font-display text-4xl md:text-6xl font-semibold leading-[0.95] tracking-tight">
               Have a project?<br />

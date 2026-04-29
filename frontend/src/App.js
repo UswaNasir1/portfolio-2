@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
+import Experience from "./components/Experience";
 import Education from "./components/Education";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -18,11 +19,21 @@ const Portfolio = () => {
         <Hero />
         <About />
         <Skills />
+        <Experience />
         <Education />
         <Contact />
       </main>
       <Footer />
-      <Toaster position="bottom-right" />
+      <Toaster
+        position="bottom-right"
+        toastOptions={{
+          style: {
+            background: "#0f0f0f",
+            color: "#f4f1ea",
+            border: "1px solid rgba(244, 241, 234, 0.12)",
+          },
+        }}
+      />
     </div>
   );
 };

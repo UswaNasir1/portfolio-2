@@ -1,69 +1,119 @@
 import React from "react";
 import { education } from "../mock";
-import { GraduationCap, MapPin, Award } from "lucide-react";
+import { GraduationCap, MapPin, Award, BookOpen } from "lucide-react";
 
 const Education = () => {
+  const edu = education[0];
+
   return (
-    <section id="education" className="section-padding bg-[#f4f1ea] text-[#0a0a0a] relative">
-      <div className="container-x">
-        <div className="max-w-3xl mb-16 md:mb-20">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#0a0a0a]/55 mb-6">
-            <span className="text-[#0a0a0a]">[ 03 ]</span> &nbsp;—&nbsp; Education
-          </p>
-          <h2 className="font-display text-4xl md:text-6xl font-semibold leading-[1] tracking-tight">
-            A quiet obsession with<br />
-            <span className="italic font-light">learning out loud.</span>
-          </h2>
+    <section id="education" className="section-padding bg-[#0a0a0a] text-[#f4f1ea] relative overflow-hidden">
+      {/* Bordeaux glow */}
+      <div
+        className="absolute top-1/2 -right-40 w-[500px] h-[500px] rounded-full pointer-events-none -translate-y-1/2"
+        style={{ background: "radial-gradient(circle, rgba(160,29,63,0.06) 0%, transparent 70%)" }}
+      />
+
+      <div className="container-x relative">
+        {/* Header */}
+        <div className="grid grid-cols-12 gap-y-10 md:gap-x-12 items-end mb-14 md:mb-20">
+          <div className="col-span-12 md:col-span-7">
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#a01d3f] mb-6">
+              <span className="text-[#f4f1ea]/40">[ 04 ]</span> &nbsp;—&nbsp; Foundation
+            </p>
+            <h2 className="font-display text-4xl md:text-6xl font-semibold leading-[1] tracking-tight">
+              Education<br />
+              <span className="italic font-light">&amp; the basics.</span>
+            </h2>
+          </div>
+          <div className="col-span-12 md:col-span-5">
+            <p className="text-base text-[#f4f1ea]/65 leading-relaxed max-w-md md:ml-auto">
+              Where the fundamentals were forged — algorithms, systems, and the discipline to keep learning long after graduation.
+            </p>
+          </div>
         </div>
 
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-4 md:left-1/2 top-2 bottom-2 w-px bg-[#0a0a0a]/15" />
+        {/* Single education card — large, structured */}
+        <div className="grid grid-cols-12 gap-4 md:gap-5 reveal-up">
+          {/* Main card */}
+          <div className="col-span-12 lg:col-span-8 relative bg-[#0f0f0f] border border-[#f4f1ea]/8 p-7 md:p-10 hover:border-[#a01d3f]/40 transition-colors duration-500 group overflow-hidden">
+            {/* Top corner brackets */}
+            <div className="absolute top-0 left-0 w-12 h-12 pointer-events-none">
+              <div className="absolute top-0 left-0 w-px h-8 bg-gradient-to-b from-[#a01d3f] to-transparent" />
+              <div className="absolute top-0 left-0 h-px w-8 bg-gradient-to-r from-[#a01d3f] to-transparent" />
+            </div>
 
-          <ol className="space-y-12 md:space-y-16">
-            {education.map((e, idx) => {
-              const onLeft = idx % 2 === 0;
-              return (
-                <li key={e.id} className="relative">
-                  {/* Dot with lime ring on hover */}
-                  <span className="absolute left-4 md:left-1/2 -translate-x-1/2 top-2 w-3 h-3 rounded-full bg-[#0a0a0a] ring-4 ring-[#f4f1ea] outline outline-2 outline-[#a01d3f]" />
+            {/* Period badge */}
+            <span className="font-mono text-[10px] uppercase tracking-widest text-[#a01d3f]">
+              / {edu.period}
+            </span>
 
-                  <div className={`md:grid md:grid-cols-2 md:gap-12 ${onLeft ? "" : "md:[&>*:first-child]:order-2"}`}>
-                    <div className={`pl-12 md:pl-0 ${onLeft ? "md:text-right md:pr-12" : "md:pl-12"}`}>
-                      <span className="font-mono text-xs uppercase tracking-widest text-[#0a0a0a]/55">
-                        {e.period}
-                      </span>
-                      <h3 className="mt-2 font-display text-2xl md:text-3xl font-semibold leading-snug">
-                        {e.degree}
-                      </h3>
-                      <div className={`mt-2 flex items-center gap-2 text-sm text-[#0a0a0a]/70 ${onLeft ? "md:justify-end" : ""}`}>
-                        <GraduationCap size={14} />
-                        <span>{e.school}</span>
-                      </div>
-                      <div className={`mt-1 flex items-center gap-2 text-xs text-[#0a0a0a]/55 ${onLeft ? "md:justify-end" : ""}`}>
-                        <MapPin size={12} />
-                        <span>{e.location}</span>
-                      </div>
-                    </div>
+            {/* Icon + degree */}
+            <div className="mt-6 mb-6 flex items-start gap-4">
+              <div className="w-12 h-12 rounded-md bg-[#1a1a1a] border border-[#f4f1ea]/10 flex items-center justify-center group-hover:bg-[#a01d3f] group-hover:border-[#a01d3f] transition-colors duration-500 shrink-0">
+                <GraduationCap size={20} strokeWidth={1.6} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h3 className="font-display text-2xl md:text-4xl font-semibold tracking-tight leading-tight mb-3">
+                  {edu.degree}
+                </h3>
+                <div className="flex items-center gap-2 text-sm text-[#f4f1ea]/75 mb-1.5">
+                  <BookOpen size={13} className="text-[#a01d3f]" />
+                  <span className="font-medium">{edu.school}</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-[#f4f1ea]/50">
+                  <MapPin size={11} />
+                  <span>{edu.location}</span>
+                </div>
+              </div>
+            </div>
 
-                    <div className={`mt-5 md:mt-0 pl-12 md:pl-0 ${onLeft ? "md:pl-12" : "md:pr-12"}`}>
-                      <div className="bg-[#0a0a0a] text-[#f4f1ea] border border-[#0a0a0a] rounded-xl p-6 hover-lift hover:border-[#a01d3f]">
-                        <p className="text-sm leading-relaxed text-[#f4f1ea]/80">{e.description}</p>
-                        <ul className="mt-5 space-y-2">
-                          {e.achievements.map((a) => (
-                            <li key={a} className="flex items-start gap-2 text-sm text-[#f4f1ea]/85">
-                              <Award size={14} className="mt-[3px] text-[#a01d3f] shrink-0" />
-                              <span>{a}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
+            {/* Description */}
+            <p className="text-sm md:text-base text-[#f4f1ea]/70 leading-relaxed border-t border-[#f4f1ea]/8 pt-6">
+              {edu.description}
+            </p>
+          </div>
+
+          {/* Side stats — 2 stacked cards */}
+          <div className="col-span-12 lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4 md:gap-5">
+            {/* CGPA card */}
+            <div className="relative bg-[#0f0f0f] border border-[#f4f1ea]/8 p-6 md:p-7 hover:border-[#a01d3f]/40 transition-colors duration-500 group overflow-hidden flex-1">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#f4f1ea]/45">
+                CGPA
+              </span>
+              <div className="mt-3 flex items-baseline gap-1">
+                <span className="font-display text-5xl md:text-6xl font-semibold tracking-tight text-[#f4f1ea] group-hover:text-[#a01d3f] transition-colors duration-500">
+                  {edu.cgpa}
+                </span>
+                <span className="font-mono text-sm text-[#f4f1ea]/40">/ 4.0</span>
+              </div>
+              <div className="mt-4 h-1 w-full bg-[#1a1a1a] rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-[#a01d3f] rounded-full transition-all duration-1000"
+                  style={{ width: `${(parseFloat(edu.cgpa) / 4) * 100}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Honors card */}
+            <div className="relative bg-[#0f0f0f] border border-[#f4f1ea]/8 p-6 md:p-7 hover:border-[#a01d3f]/40 transition-colors duration-500 group overflow-hidden flex-1">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#f4f1ea]/45">
+                Honors
+              </span>
+              <div className="mt-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-md bg-[#1a1a1a] border border-[#f4f1ea]/10 flex items-center justify-center group-hover:bg-[#a01d3f] group-hover:border-[#a01d3f] transition-colors duration-500 shrink-0">
+                  <Award size={16} className="text-[#f4f1ea]" />
+                </div>
+                <div>
+                  <div className="font-display text-lg font-semibold leading-tight">
+                    {edu.honors}
                   </div>
-                </li>
-              );
-            })}
-          </ol>
+                  <div className="font-mono text-[10px] text-[#f4f1ea]/45 mt-0.5">
+                    Academic merit
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
