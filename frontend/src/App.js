@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
@@ -10,8 +10,17 @@ import Education from "./components/Education";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { Toaster } from "./components/ui/sonner";
+import { sendVisitorPing } from "./lib/visitorPing";
 
 const Portfolio = () => {
+  useEffect(() => {
+    // Fire-and-forget visitor ping (throttled to 1/day per browser via localStorage)
+    sendVisitorPing({
+      pageUrl: window.location.href,
+      referrer: document.referrer,
+    }).catch(() => {});
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-[#f4f1ea]">
       <Header />

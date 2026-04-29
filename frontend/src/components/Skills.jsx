@@ -1,25 +1,35 @@
 import React from "react";
 import { skills } from "../mock";
 import * as Icons from "lucide-react";
+import { getSkillIcon } from "../lib/skillIcons";
 
-const SkillCategoryCard = ({ group, idx }) => {
+const SkillChip = ({ name }) => {
+  const Icon = getSkillIcon(name);
+  return (
+    <span
+      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium border border-[#a01d3f]/40 bg-[#a01d3f]/12 text-[#f4f1ea] transition-all duration-200 hover:border-[#a01d3f] hover:bg-[#a01d3f]/25 hover:scale-[1.05] cursor-default"
+    >
+      <Icon className="w-3.5 h-3.5 shrink-0 text-[#f4f1ea]" />
+      <span>{name}</span>
+    </span>
+  );
+};
+
+const SkillCategoryCard = ({ group }) => {
   const Icon = Icons[group.icon] || Icons.Sparkles;
   return (
-    <div
-      className="group relative bg-[#0f0f0f] border border-[#f4f1ea]/8 p-7 md:p-8 hover:border-[#a01d3f]/40 transition-all duration-500 hover-lift overflow-hidden reveal-up"
-      style={{ animationDelay: `${idx * 80}ms` }}
-    >
-      {/* Bordeaux side bar */}
-      <span className="absolute left-0 top-7 bottom-7 w-[2px] bg-gradient-to-b from-transparent via-[#a01d3f] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+    <div className="group relative bg-[#0f0f0f] border border-[#f4f1ea]/8 p-6 md:p-7 transition-all duration-300 hover:border-[#a01d3f]/50 hover:scale-[1.015] hover:bg-[#121212] overflow-hidden">
+      {/* Bordeaux side bar slides in on hover */}
+      <span className="absolute left-0 top-6 bottom-6 w-[2px] bg-[#a01d3f] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-400" />
 
       {/* Header row */}
-      <div className="flex items-start justify-between mb-7">
+      <div className="flex items-start justify-between mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-md bg-[#1a1a1a] border border-[#f4f1ea]/10 flex items-center justify-center group-hover:bg-[#a01d3f] group-hover:border-[#a01d3f] transition-colors duration-500">
+          <div className="w-10 h-10 rounded-md bg-[#1a1a1a] border border-[#f4f1ea]/10 flex items-center justify-center group-hover:bg-[#a01d3f] group-hover:border-[#a01d3f] transition-colors duration-300">
             <Icon size={16} strokeWidth={1.7} className="text-[#f4f1ea]" />
           </div>
           <div>
-            <h3 className="font-display text-xl font-semibold tracking-tight leading-none">
+            <h3 className="font-display text-lg md:text-xl font-semibold tracking-tight leading-none">
               {group.category}
             </h3>
             <span className="font-mono text-[10px] text-[#f4f1ea]/40 mt-1 inline-block">
@@ -32,15 +42,10 @@ const SkillCategoryCard = ({ group, idx }) => {
         </span>
       </div>
 
-      {/* Chips */}
+      {/* Chips with real brand icons */}
       <div className="flex flex-wrap gap-2">
         {group.items.map((item) => (
-          <span
-            key={item}
-            className="px-3 py-1.5 rounded-md text-xs font-medium bg-[#1a1a1a] border border-[#f4f1ea]/10 text-[#f4f1ea]/85 hover:border-[#a01d3f]/60 hover:text-[#f4f1ea] hover:bg-[#a01d3f]/10 transition-all duration-200 cursor-default"
-          >
-            {item}
-          </span>
+          <SkillChip key={item} name={item} />
         ))}
       </div>
     </div>
@@ -50,7 +55,6 @@ const SkillCategoryCard = ({ group, idx }) => {
 const Skills = () => {
   return (
     <section id="skills" className="section-padding bg-[#0a0a0a] text-[#f4f1ea] relative overflow-hidden">
-      {/* Bordeaux line accent */}
       <div className="absolute top-0 right-0 w-px h-32 bg-gradient-to-b from-[#a01d3f] to-transparent pointer-events-none" />
 
       <div className="container-x relative">
@@ -72,10 +76,10 @@ const Skills = () => {
           </div>
         </div>
 
-        {/* Category cards grid — 2 cols on md, 3 cols on lg */}
+        {/* Category cards — 6 cards in 3-col grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-          {skills.map((group, idx) => (
-            <SkillCategoryCard key={group.category} group={group} idx={idx} />
+          {skills.map((group) => (
+            <SkillCategoryCard key={group.category} group={group} />
           ))}
         </div>
       </div>

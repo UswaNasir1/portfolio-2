@@ -1,7 +1,9 @@
 import React, { useState } from "react";
+import emailjs from "@emailjs/browser";
 import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter } from "lucide-react";
 import { profile } from "../mock";
 import { toast } from "sonner";
+import { emailConfig, isContactEmailConfigured } from "../config/email";
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
@@ -9,28 +11,49 @@ const Contact = () => {
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) {
       toast.error("Please fill in your name, email, and message.");
       return;
     }
     setSending(true);
-    setTimeout(() => {
-      const existing = JSON.parse(localStorage.getItem("contact_submissions") || "[]");
-      existing.push({ ...form, at: new Date().toISOString() });
-      localStorage.setItem("contact_submissions", JSON.stringify(existing));
-      setSending(false);
+    try {
+      if (isContactEmailConfigured) {
+        const payload = {
+          from_name: form.name,
+          from_email: form.email,
+          subject: form.subject || "New portfolio message",
+          message: form.message,
+          timestamp: new Date().toISOString(),
+          page_url: window.location.href,
+        };
+        await emailjs.send(
+          emailConfig.serviceId,
+          emailConfig.templateId,
+          payload,
+          emailConfig.publicKey
+        );
+        toast.success("Message sent. I'll get back to you within 24 hours.");
+      } else {
+        // Fallback when EmailJS keys aren't set yet — store locally
+        const existing = JSON.parse(localStorage.getItem("contact_submissions") || "[]");
+        existing.push({ ...form, at: new Date().toISOString() });
+        localStorage.setItem("contact_submissions", JSON.stringify(existing));
+        toast.success("Message saved locally. (Email not configured yet.)");
+      }
       setForm({ name: "", email: "", subject: "", message: "" });
-      toast.success("Message sent. I'll get back to you within 24 hours.");
-    }, 900);
+    } catch (err) {
+      toast.error("Couldn't send right now. Please try again or email me directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
     <section id="contact" className="section-padding bg-[#0a0a0a] text-[#f4f1ea] relative grain overflow-hidden">
-      {/* Lime glow blob */}
       <div className="absolute -bottom-40 -left-40 w-[600px] h-[600px] rounded-full pointer-events-none"
-           style={{ background: "radial-gradient(circle, rgba(160, 29, 63,0.07) 0%, transparent 70%)" }} />
+           style={{ background: "radial-gradient(circle, rgba(160,29,63,0.07) 0%, transparent 70%)" }} />
 
       <div className="container-x relative">
         <div className="grid grid-cols-12 gap-y-14 md:gap-x-12">
@@ -49,7 +72,7 @@ const Contact = () => {
             <div className="mt-10 space-y-5">
               <a href={`mailto:${profile.email}`} className="flex items-center gap-4 group">
                 <span className="w-10 h-10 rounded-full bg-[#f4f1ea]/8 flex items-center justify-center group-hover:bg-[#a01d3f] transition-colors">
-                  <Mail size={16} className="group-hover:text-[#0a0a0a] transition-colors" />
+                  <Mail size={16} className="group-hover:text-[#f4f1ea] transition-colors" />
                 </span>
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-widest text-[#f4f1ea]/45">Email</div>
@@ -58,7 +81,7 @@ const Contact = () => {
               </a>
               <a href={`tel:${profile.phone}`} className="flex items-center gap-4 group">
                 <span className="w-10 h-10 rounded-full bg-[#f4f1ea]/8 flex items-center justify-center group-hover:bg-[#a01d3f] transition-colors">
-                  <Phone size={16} className="group-hover:text-[#0a0a0a] transition-colors" />
+                  <Phone size={16} className="group-hover:text-[#f4f1ea] transition-colors" />
                 </span>
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-widest text-[#f4f1ea]/45">Phone</div>
@@ -77,13 +100,13 @@ const Contact = () => {
             </div>
 
             <div className="mt-10 flex gap-4">
-              <a href={profile.socials.github} aria-label="GitHub" className="w-10 h-10 rounded-full border border-[#f4f1ea]/15 flex items-center justify-center hover:bg-[#a01d3f] hover:border-[#a01d3f] hover:text-[#0a0a0a] transition-colors">
+              <a href={profile.socials.github} aria-label="GitHub" className="w-10 h-10 rounded-full border border-[#f4f1ea]/15 flex items-center justify-center hover:bg-[#a01d3f] hover:border-[#a01d3f] transition-colors">
                 <Github size={16} />
               </a>
-              <a href={profile.socials.linkedin} aria-label="LinkedIn" className="w-10 h-10 rounded-full border border-[#f4f1ea]/15 flex items-center justify-center hover:bg-[#a01d3f] hover:border-[#a01d3f] hover:text-[#0a0a0a] transition-colors">
+              <a href={profile.socials.linkedin} aria-label="LinkedIn" className="w-10 h-10 rounded-full border border-[#f4f1ea]/15 flex items-center justify-center hover:bg-[#a01d3f] hover:border-[#a01d3f] transition-colors">
                 <Linkedin size={16} />
               </a>
-              <a href={profile.socials.twitter} aria-label="Twitter" className="w-10 h-10 rounded-full border border-[#f4f1ea]/15 flex items-center justify-center hover:bg-[#a01d3f] hover:border-[#a01d3f] hover:text-[#0a0a0a] transition-colors">
+              <a href={profile.socials.twitter} aria-label="Twitter" className="w-10 h-10 rounded-full border border-[#f4f1ea]/15 flex items-center justify-center hover:bg-[#a01d3f] hover:border-[#a01d3f] transition-colors">
                 <Twitter size={16} />
               </a>
             </div>
