@@ -66,16 +66,6 @@ const Header = () => {
             </button>
           ))}
         </nav>
-
-        <div className="hidden md:block">
-          <a
-            href={`mailto:${profile.email}`}
-            className="btn-lime inline-flex items-center px-5 py-2.5 rounded-full text-sm font-medium"
-          >
-            Let's talk
-          </a>
-        </div>
-
         <button
           className="md:hidden p-2 -mr-2 text-[#f4f1ea]"
           onClick={() => setOpen(!open)}
@@ -99,12 +89,7 @@ const Header = () => {
                 {link.label}
               </button>
             ))}
-            <a
-              href={`mailto:${profile.email}`}
-              className="btn-lime mt-3 inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-medium"
-            >
-              Let's talk
-            </a>
+
           </div>
         </div>
       )}

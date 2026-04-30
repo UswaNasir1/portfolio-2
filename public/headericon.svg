@@ -1,12 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <defs>
     <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#A78BFA"/>
-      <stop offset="50%" stop-color="#7C3AED"/>
-      <stop offset="100%" stop-color="#4F46E5"/>
+
+      <stop offset="0%" stop-color="#5a0f1f"/>
+      <stop offset="20%" stop-color="#8a1730"/>
+
+      <stop offset="50%" stop-color="#b3264a"/>
+      <stop offset="75%" stop-color="#d44a6a"/>
+
+      <stop offset="100%" stop-color="#ffd1dc"/>
     </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
-  <path d="M50 4 L66 38 L96 50 L66 62 L50 96 L34 62 L4 50 L34 38 Z"
-        fill="url(#grad)"/>
+  <path d="M50 2 L70 36 L98 50 L70 64 L50 98 L30 64 L2 50 L30 36 Z"
+        fill="url(#grad)"
+        filter="url(#glow)"/>
 </svg>

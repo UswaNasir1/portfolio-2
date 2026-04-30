@@ -76,7 +76,7 @@ html { scroll-behavior: smooth; background-color: #0a0a0a; }
 }
 .animate-blink { animation: blink 1.05s step-end infinite; }
 
-/* Underline animation for links — lime variant */
+/* Underline animation for links - lime variant */
 .link-underline {
   background-image: linear-gradient(#a01d3f, #a01d3f);
   background-size: 0% 1.5px;

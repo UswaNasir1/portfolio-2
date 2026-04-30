@@ -55,25 +55,32 @@ const SkillCategoryCard = ({ group }) => {
 
 const Skills = () => {
   return (
-    <section id="skills" className="section-padding bg-[#0a0a0a] text-[#f4f1ea] relative overflow-hidden">
+    <section
+      id="skills"
+      className="section-padding bg-[#0a0a0a] text-[#f4f1ea] relative overflow-hidden"
+    >
       <div className="absolute top-0 right-0 w-px h-32 bg-gradient-to-b from-[#a01d3f] to-transparent pointer-events-none" />
 
       <div className="container-x relative">
         <div className="grid grid-cols-12 gap-y-10 md:gap-x-12 items-end mb-14 md:mb-20">
           <div className="col-span-12 md:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#a01d3f] mb-6">
-              <span className="text-[#f4f1ea]/40">[ 02 ]</span> &nbsp;—&nbsp; Expertise
+              <span className="text-[#f4f1ea]/40">[ 02 ]</span> &nbsp;—&nbsp;
+              Expertise
             </p>
             <h2 className="font-display text-4xl md:text-6xl font-semibold leading-[1] tracking-tight">
-              Skills &amp;<br />
-              <span className="italic font-light bg-gradient-to-r from-[#a01d3f] via-[#d44a6a] to-[#f4f1ea] bg-clip-text text-transparent">
+              Skills &amp;
+              <br />
+              <span className="italic font-light text-white">
                 Technologies.
               </span>
             </h2>
           </div>
           <div className="col-span-12 md:col-span-5">
             <p className="text-base text-[#f4f1ea]/65 leading-relaxed max-w-md md:ml-auto">
-              Four years in production, I've built strong opinions about what to reach for first — and what to keep on the bench. Here's the working stack.
+              Four years in production, I've built strong opinions about what to
+              reach for first and what to keep on the bench. Here's the working
+              stack.
             </p>
           </div>
         </div>

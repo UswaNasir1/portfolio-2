@@ -71,7 +71,7 @@ const Hero = () => {
         <div className="grid grid-cols-12 gap-y-10 md:gap-x-8 items-end">
           <div className="col-span-12 md:col-span-9 reveal-up">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#a01d3f] mb-6">
-              <span className="text-[#f4f1ea]/40">$</span> portfolio --year 2025
+              <span className="text-[#f4f1ea]/40">$</span> portfolio --year 2026
             </p>
             <h1 className="font-display text-[12vw] md:text-[8.5vw] lg:text-[7.2rem] font-semibold leading-[0.95] tracking-tight">
               {profile.name.split(" ")[0]}
@@ -103,7 +103,7 @@ const Hero = () => {
               onClick={() => scrollTo("contact")}
               className="btn-lime inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium"
             >
-              Start a project
+              Start a conversation
               <ArrowDownRight size={16} />
             </button>
             <button
@@ -135,15 +135,6 @@ const Hero = () => {
               className="text-[#f4f1ea]/55 hover:text-[#a01d3f] transition-colors"
             >
               <Linkedin size={20} />
-            </a>
-            <a
-              href={profile.socials.twitter}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Twitter"
-              className="text-[#f4f1ea]/55 hover:text-[#a01d3f] transition-colors"
-            >
-              <Twitter size={20} />
             </a>
           </div>
         </div>

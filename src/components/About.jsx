@@ -43,9 +43,9 @@ const About = () => {
 
         <h2 className="font-display text-4xl md:text-6xl font-semibold leading-[1] tracking-tight text-center mb-12 md:mb-14">
           About{" "}
-          <span className="italic font-light bg-gradient-to-r from-[#a01d3f] via-[#d44a6a] to-[#f4f1ea] bg-clip-text text-transparent">
-            Me.
-          </span>
+<span className="italic font-light text-white">
+  Me.
+</span>
         </h2>
 
         <div className="max-w-3xl mx-auto space-y-5 text-base md:text-lg leading-relaxed text-[#f4f1ea]/75 text-center mb-16 md:mb-20">
@@ -60,18 +60,7 @@ const About = () => {
           ))}
         </div>
 
-        <div className="mt-14 md:mt-16 flex flex-wrap items-center justify-center gap-5 pt-10 border-t border-[#f4f1ea]/10 max-w-5xl mx-auto">
-          <a
-            href={profile.resumeUrl}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium bg-[#a01d3f] text-[#f4f1ea] hover:bg-[#861732] transition-colors"
-          >
-            Download résumé
-            <ArrowUpRight size={15} />
-          </a>
-          <span className="font-mono text-xs uppercase tracking-widest text-[#f4f1ea]/45">
-            PDF · 122 KB
-          </span>
-        </div>
+        
       </div>
     </section>
   );

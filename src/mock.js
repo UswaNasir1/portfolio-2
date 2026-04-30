@@ -5,17 +5,15 @@ export const profile = {
   name: "Uswa Nasir",
   role: "Full Stack Software Engineer",
   tagline: "I build web apps that actually work. Fast, clean, and without drama.",
-  location: "Remote · United States",
+  location: "Remote · Turku · Finland",
   yearsExperience: 4,
   rolesShipped: 5,
   perfGains: "30%",
-  email: "hello@uswanasir.dev",
   phone: "+1 (555) 010-2034",
   resumeUrl: "#",
   socials: {
     github: "https://github.com/UswaNasir1",
-    linkedin: "https://linkedin.com/in/uswanasir",
-    twitter: "https://twitter.com/uswa"
+    linkedin: "https://linkedin.com/in/uswa-nasir"
   }
 };
 
@@ -45,7 +43,7 @@ export const aboutText = {
   ]
 };
 
-// Skills as chip clusters per category — 6 categories, real stack from uswanasir.com
+// Skills as chip clusters per category - 6 categories, real stack from uswanasir.com
 export const skills = [
   {
     category: "Frontend",
@@ -102,7 +100,7 @@ export const experience = [
   },
   {
     id: "exp-2",
-    period: "09/2023 — 12/2023",
+    period: "09/2023 - 12/2023",
     role: "Senior Associate Engineer",
     company: "Zones LLC",
     location: "United States, Remote",
@@ -151,15 +149,22 @@ export const experience = [
 ];
 
 export const education = [
-  {
+    {
     id: "edu-1",
-    school: "FAST — National University of Computer and Emerging Sciences",
+    school: "University of Turku, Finland",
+    degree: "MS Software Engineering",
+    period: "Foundation",
+    location: "Finland",
+    description: "Advanced study of scalable systems, distributed architectures, and modern software engineering practices. Focused on building reliable, production-grade systems, with emphasis on system design, cloud-native development, and performance optimization."
+  },
+  {
+    id: "edu-2",
+    school: "FAST - National University of Computer and Emerging Sciences",
     degree: "BS Computer Science",
     period: "Foundation",
     location: "Pakistan",
-    cgpa: "3.52",
     honors: "Dean's List",
-    description: "Computer Science fundamentals — algorithms, systems, databases, and software engineering principles that still inform every architecture decision I make today."
+    description: "Built a strong foundation in core computer science, including data structures, algorithms, databases, and operating systems. Developed problem-solving discipline and engineering fundamentals that underpin my approach to designing efficient and maintainable software."
   }
 ];
 
