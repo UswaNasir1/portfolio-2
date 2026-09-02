@@ -7,8 +7,9 @@ import {
   SiDocker, SiKubernetes, SiHelm, SiTerraform, SiGit,
   SiTypescript, SiPython, SiPhp, SiCplusplus, SiOpenjdk,
   SiGithub, SiCypress, SiPostman,
-  SiOpenai, SiLangchain, SiAnthropic, SiGithubcopilot,
+  SiLangchain, SiAnthropic, SiGithubcopilot,
 } from "react-icons/si";
+import { BsOpenai } from "react-icons/bs";
 import { Cloud, Infinity as InfinityIcon, Network, FlaskConical, Code2, MousePointerClick } from "lucide-react";
 
 // Wrap lucide icons so they receive the same {className} prop pattern as react-icons
@@ -57,7 +58,7 @@ const map = {
 
   // AI Tools
   "GitHub Copilot": SiGithubcopilot,
-  "OpenAI APIs": SiOpenai,
+  "OpenAI APIs": BsOpenai,
   "Claude": SiAnthropic,
   "Cursor": wrap(MousePointerClick),
   "LangChain": SiLangchain,
