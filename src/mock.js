@@ -20,7 +20,7 @@ export const profile = {
 export const aboutText = {
   eyebrow: "Background",
   paragraphs: [
-    "I'm a full-stack engineer with 4+ years of experience building scalable web applications, optimizing backend systems, and shipping production-ready solutions.",
+    "I'm a full-stack engineer with 3+ years of experience building scalable web applications, optimizing backend systems, and shipping production-ready solutions.",
     "I've worked across frontend, backend, and DevOps, building everything from dynamic user interfaces to robust APIs and automated infrastructure.",
     "Currently, I focus on creating systems that are not just functional, but efficient, maintainable, and thoughtfully designed."
   ],
