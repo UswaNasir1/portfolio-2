@@ -6,7 +6,7 @@ export const profile = {
   role: "Full Stack Software Engineer",
   tagline: "I build web apps that actually work. Fast, clean, and without drama.",
   location: "Remote · Turku · Finland",
-  yearsExperience: 4,
+  yearsExperience: 3,
   rolesShipped: 5,
   perfGains: "30%",
   phone: "+1 (555) 010-2034",
