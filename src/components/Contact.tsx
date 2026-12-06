@@ -2,9 +2,18 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import emailjs from "@emailjs/browser";
+import { Github, Linkedin, Mail, MapPin, type LucideIcon } from "lucide-react";
 import { contact } from "@/data/content";
 import { emailConfig, isContactEmailConfigured } from "@/lib/email";
 import { cn } from "@/lib/utils";
+
+const contactIcons: Record<(typeof contact.links)[number]["label"], LucideIcon> =
+  {
+    Email: Mail,
+    LinkedIn: Linkedin,
+    GitHub: Github,
+    Location: MapPin,
+  };
 
 type FormState = {
   name: string;
@@ -121,27 +130,45 @@ export function Contact() {
                 {contact.heading}
               </h2>
 
-              <ul className="mt-8 space-y-4">
-                {contact.links.map((link) => (
-                  <li key={link.label}>
-                    <p className="text-xs font-semibold uppercase tracking-label text-white/45">
-                      {link.label}
-                    </p>
-                    {link.href ? (
-                      <a
-                        href={link.href}
-                        className="mt-1 inline-block text-base text-white underline-offset-4 hover:underline"
-                        {...(link.href.startsWith("http")
-                          ? { target: "_blank", rel: "noreferrer" }
-                          : {})}
-                      >
-                        {link.value}
-                      </a>
-                    ) : (
-                      <p className="mt-1 text-base text-white/90">{link.value}</p>
-                    )}
-                  </li>
-                ))}
+              <ul className="mt-8 space-y-3">
+                {contact.links.map((link) => {
+                  const Icon = contactIcons[link.label];
+                  const body = (
+                    <>
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 text-yellow">
+                        <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-xs font-semibold uppercase tracking-label text-white/45">
+                          {link.label}
+                        </span>
+                        <span className="mt-0.5 block truncate text-base font-medium text-white">
+                          {link.value}
+                        </span>
+                      </span>
+                    </>
+                  );
+
+                  return (
+                    <li key={link.label}>
+                      {link.href ? (
+                        <a
+                          href={link.href}
+                          className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5 transition hover:border-yellow/40 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
+                          {...(link.href.startsWith("http")
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
+                        >
+                          {body}
+                        </a>
+                      ) : (
+                        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5">
+                          {body}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
