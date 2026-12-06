@@ -3,10 +3,21 @@ import { cn } from "@/lib/utils";
 
 export function AtAGlance() {
   return (
-    <section aria-label="At a glance" className="pb-16 md:pb-20">
+    <section
+      aria-labelledby="at-a-glance-heading"
+      className="pb-16 md:pb-20"
+    >
       <div className="container-site">
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {atAGlance.map((tile) => (
+        <p className="label-caps mb-3">{atAGlance.label}</p>
+        <h2
+          id="at-a-glance-heading"
+          className="heading-display text-3xl md:text-5xl"
+        >
+          {atAGlance.heading}
+        </h2>
+
+        <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {atAGlance.items.map((tile) => (
             <li
               key={tile.label}
               className={cn(

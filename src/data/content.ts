@@ -60,28 +60,32 @@ export const hero = {
   ],
 } as const;
 
-export const atAGlance = [
-  {
-    label: "Now",
-    value: "MSc ICT, Software Engineering · University of Turku",
-    tone: "ink" as const,
-  },
-  {
-    label: "Researching",
-    value: "LLM coding agents that resolve code review comments",
-    tone: "surface" as const,
-  },
-  {
-    label: "Previously",
-    value: "Software Engineer · Zones LLC, 2023 – 2025",
-    tone: "surface" as const,
-  },
-  {
-    label: "Open to",
-    value: "Remote and on-site roles",
-    tone: "yellow" as const,
-  },
-] as const;
+export const atAGlance = {
+  label: "At a glance",
+  heading: "Where things stand.",
+  items: [
+    {
+      label: "Now",
+      value: "MSc ICT, Software Engineering · University of Turku",
+      tone: "ink" as const,
+    },
+    {
+      label: "Researching",
+      value: "LLM coding agents that resolve code review comments",
+      tone: "surface" as const,
+    },
+    {
+      label: "Previously",
+      value: "Software Engineer · Zones LLC, 2023 – 2025",
+      tone: "surface" as const,
+    },
+    {
+      label: "Open to",
+      value: "Remote and on-site roles",
+      tone: "yellow" as const,
+    },
+  ],
+} as const;
 
 export const achievements = {
   number: "01",
