@@ -117,7 +117,7 @@ export const achievements = {
       title: "Academic excellence",
       org: "Dean's List · University of Turku & FAST",
       description:
-        "Dean's List Honors 2026 in the MSc ICT programme at the University of Turku, and Dean's List across 3 semesters during the BSc Computer Science at FAST National University.",
+        "Dean's List Honors 2026 at University of Turku (MSc ICT), and Dean's List for 3 semesters at FAST (BSc Computer Science).",
       tone: "surface" as const,
       links: [
         {
