@@ -41,7 +41,7 @@ Status legend: **OPEN** → will fix in redesign · **FIXED** → resolved on th
 | M9 | **README is stock CRA boilerplate.** No deploy, env, content-edit, or domain docs. | Medium | Rewrite README (setup, scripts, env, deploy, DNS redirects, post-deploy SEO checklist). | FIXED |
 | M10 | **react-router-dom for a single `/` route** — unnecessary client router for a one-page site. | Medium | Remove; Next.js single page. | FIXED |
 | M11 | **`uswa.dev` returns 500** when fetched; no verified permanent redirect to uswanasir.com. | Medium | Document DNS/hosting redirect steps; set hosting redirects if Netlify/Vercel owns the domain. | MANUAL |
-| M12 | **npm audit / CRA dependency chain.** `react-scripts@5` pulls outdated webpack/babel tooling with known advisories. | Medium | Leave CRA behind; Next.js latest stable. Re-run `npm audit` after install. | FIXED |
+| M12 | **npm audit / CRA dependency chain.** `react-scripts@5` pulls outdated webpack/babel tooling with known advisories. | Medium | Left CRA behind; Next.js 15. Remaining: Next-bundled `postcss` advisories (fix would force Next 16). Tracked as residual risk. | FIXED (CRA) / OPEN (Next postcss) |
 
 ---
 
