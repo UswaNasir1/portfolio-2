@@ -49,7 +49,7 @@ export function Header() {
     >
       <div className="container-site flex h-16 items-center justify-between md:h-[72px]">
         <a
-          href="#main"
+          href="#main-content"
           className="font-display text-sm font-bold uppercase tracking-[0.06em] text-ink"
         >
           {siteConfig.name}
