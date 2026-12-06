@@ -17,7 +17,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    /* Sticky header clearance only — do not also set scroll-mt on sections
+       (they stack and overshoot into the middle of the section). */
+    scroll-padding-top: 5rem;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

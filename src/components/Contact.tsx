@@ -113,7 +113,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="section-y scroll-mt-24"
+      className="section-y"
     >
       <div className="container-site">
         <div className="overflow-hidden rounded-[28px] border border-ink bg-ink text-white">

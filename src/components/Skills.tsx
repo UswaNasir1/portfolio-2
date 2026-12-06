@@ -10,7 +10,7 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="section-y scroll-mt-24"
+      className="section-y"
     >
       <div className="container-site">
         <p className="label-caps mb-3">

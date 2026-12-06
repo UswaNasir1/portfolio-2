@@ -1,5 +1,6 @@
 import { hero } from "@/data/content";
 import { AtAGlance } from "@/components/AtAGlance";
+import { ScrollLink } from "@/components/ScrollLink";
 
 export function Hero() {
   return (
@@ -7,7 +8,7 @@ export function Hero() {
       <section
         id="top"
         aria-labelledby="hero-heading"
-        className="section-y scroll-mt-24 pt-10 md:pt-16"
+        className="section-y pt-10 md:pt-16"
       >
         <div className="container-site">
           <p className="mb-8 inline-flex max-w-full items-center rounded-full bg-yellow px-4 py-2 text-sm font-semibold text-ink">
@@ -44,9 +45,9 @@ export function Hero() {
             <a href={hero.primaryCta.href} className="btn-primary min-h-11">
               {hero.primaryCta.label}
             </a>
-            <a href={hero.secondaryCta.href} className="btn-secondary min-h-11">
+            <ScrollLink to="experience" className="btn-secondary min-h-11">
               {hero.secondaryCta.label}
-            </a>
+            </ScrollLink>
           </div>
 
           <dl className="mt-14 grid grid-cols-1 gap-6 border-t border-border pt-8 sm:grid-cols-3">
