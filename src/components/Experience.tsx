@@ -39,7 +39,7 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="section-y"
+      className="section-y scroll-mt-24"
     >
       <div className="container-site">
         <p className="label-caps mb-3">

@@ -105,7 +105,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="section-y"
+      className="section-y scroll-mt-24"
     >
       <div className="container-site">
         <div className="overflow-hidden rounded-[28px] border border-ink bg-ink text-white">
@@ -178,6 +178,7 @@ export function Contact() {
                       name={field.name}
                       type={field.type}
                       required={field.required}
+                      autoComplete={field.autoComplete}
                       placeholder={field.placeholder}
                       value={form[field.name]}
                       onChange={onChange}
@@ -200,6 +201,7 @@ export function Contact() {
                       id={field.name}
                       name={field.name}
                       required={field.required}
+                      autoComplete={field.autoComplete}
                       placeholder={field.placeholder}
                       rows={5}
                       value={form[field.name]}
@@ -212,6 +214,7 @@ export function Contact() {
                       name={field.name}
                       type={field.type}
                       required={field.required}
+                      autoComplete={field.autoComplete}
                       placeholder={field.placeholder}
                       value={form[field.name]}
                       onChange={onChange}

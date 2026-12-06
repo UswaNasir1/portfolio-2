@@ -61,7 +61,7 @@ export function Header() {
               key={link.id}
               href={`#${link.id}`}
               className={cn(
-                "text-sm font-medium transition-colors",
+                "inline-flex min-h-11 items-center text-sm font-medium transition-colors",
                 active === link.id ? "text-ink" : "text-muted hover:text-ink",
               )}
             >
@@ -72,7 +72,7 @@ export function Header() {
 
         <button
           type="button"
-          className="rounded-full border border-border bg-surface p-2 text-ink md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
