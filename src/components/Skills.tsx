@@ -10,7 +10,7 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="section-y"
+      className="section-y scroll-mt-24"
     >
       <div className="container-site">
         <p className="label-caps mb-3">
@@ -19,6 +19,9 @@ export function Skills() {
         <h2 id="skills-heading" className="heading-display text-3xl md:text-5xl">
           {skills.heading}
         </h2>
+        <p className="sr-only">
+          Core stack: {skills.ticker.join(", ")}.
+        </p>
       </div>
 
       <div

@@ -5,7 +5,7 @@ export function Education() {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="section-y"
+      className="section-y scroll-mt-24"
     >
       <div className="container-site">
         <p className="label-caps mb-3">

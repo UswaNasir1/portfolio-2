@@ -6,7 +6,7 @@ export function Achievements() {
     <section
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="section-y"
+      className="section-y scroll-mt-24"
     >
       <div className="container-site">
         <p className="label-caps mb-3">

@@ -33,7 +33,6 @@ export const siteConfig = {
 } as const;
 
 export const navLinks = [
-  { id: "about", label: "About" },
   { id: "achievements", label: "Achievements" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
@@ -61,25 +60,32 @@ export const hero = {
   ],
 } as const;
 
-export const about = {
-  number: "01",
-  label: "About",
-  heading: "Building production web apps. Researching coding agents.",
-  body: "I build across frontend, backend and DevOps, from React interfaces to secure NestJS APIs and Kubernetes deployments. Today I'm an MSc student at the University of Turku, researching LLM-based coding agents that resolve code review comments.",
-  facts: [
-    { label: "Based in", value: "Turku, Finland · Remote OK" },
-    { label: "Studying", value: "MSc ICT, Software Engineering" },
-    { label: "Core stack", value: "TypeScript · React · Node.js · NestJS" },
-    {
-      label: "Languages",
-      value: "English (IELTS 8.0) · Finnish (basic)",
-    },
-  ],
-} as const;
+export const atAGlance = [
+  {
+    label: "Now",
+    value: "MSc ICT, Software Engineering · University of Turku",
+    tone: "ink" as const,
+  },
+  {
+    label: "Researching",
+    value: "LLM coding agents that resolve code review comments",
+    tone: "surface" as const,
+  },
+  {
+    label: "Previously",
+    value: "Software Engineer · Zones LLC, 2023 – 2025",
+    tone: "surface" as const,
+  },
+  {
+    label: "Open to",
+    value: "Remote and on-site roles",
+    tone: "yellow" as const,
+  },
+] as const;
 
 export const achievements = {
-  number: "02",
-  label: "Recognition",
+  number: "01",
+  label: "Achievements",
   heading: "Recognition.",
   items: [
     {
@@ -106,8 +112,7 @@ export const achievements = {
     {
       title: "Leadership",
       org: "Lead, Women in Computing, FAST",
-      description:
-        "Mentored 8 teams and managed national-level events.",
+      description: "Mentored 8 teams and managed national-level events.",
       tone: "surface" as const,
       links: [],
     },
@@ -115,7 +120,7 @@ export const achievements = {
 } as const;
 
 export const skills = {
-  number: "03",
+  number: "02",
   label: "Skills",
   heading: "Tech stack.",
   ticker: [
@@ -131,15 +136,7 @@ export const skills = {
     {
       title: "Frontend",
       tone: "orange" as const,
-      items: [
-        "React.js",
-        "Next.js",
-        "React Native",
-        "Material UI",
-        "Tailwind CSS",
-        "HTML",
-        "CSS",
-      ],
+      items: ["React.js", "Next.js", "React Native", "Material UI", "Tailwind CSS"],
     },
     {
       title: "Backend & Data",
@@ -185,9 +182,6 @@ export const skills = {
         "OpenAI APIs",
         "Claude API",
         "Gemini AI",
-        "Claude Code",
-        "GitHub Copilot",
-        "Cursor",
       ],
     },
     {
@@ -206,7 +200,7 @@ export const skills = {
 export type ExperienceTone = "ink" | "yellow" | "orange" | "surface";
 
 export const experience = {
-  number: "04",
+  number: "03",
   label: "Experience",
   heading: "Experience.",
   roles: [
@@ -224,7 +218,7 @@ export const experience = {
         "Designed shared access-control modules adopted by all 4 apps, replacing duplicated permission code.",
         "Built auth with Microsoft Identity Provider, Keycloak, OAuth and RBAC and unit-tested all APIs with Jest.",
         "Added Redis caching and Sentry, Grafana and Prometheus monitoring.",
-        "Cut deployment time 30% with GitHub Actions and AWS pipelines and deployed to Kubernetes and Azure via ArgoCD.",
+        "Deployed to Kubernetes and Azure via ArgoCD with GitHub Actions and AWS pipelines.",
       ],
     },
     {
@@ -234,7 +228,7 @@ export const experience = {
       location: "Remote, US",
       period: "Sep – Dec 2023",
       metric: "↓",
-      metricLabel: "duplicated logic",
+      metricLabel: "duplicated frontend logic",
       tone: "yellow" as ExperienceTone,
       bullets: [
         "Refactored React components and API integrations for better responsiveness and less complexity.",
@@ -265,7 +259,7 @@ export const experience = {
       metricLabel: "PostgreSQL extensions",
       tone: "surface" as ExperienceTone,
       bullets: [
-        "Built 150+ PostgreSQL extensions for Oracle compatibility, encryption, and encoding and decoding.",
+        "Built PostgreSQL extensions for Oracle compatibility, encryption, and encoding and decoding.",
         "Optimized schemas, indexing and queries across GraphQL and REST APIs.",
       ],
     },
@@ -286,7 +280,7 @@ export const experience = {
 } as const;
 
 export const education = {
-  number: "05",
+  number: "04",
   label: "Education",
   heading: "Education.",
   items: [
@@ -316,7 +310,7 @@ export const education = {
 } as const;
 
 export const contact = {
-  number: "06",
+  number: "05",
   label: "Contact",
   heading: "Hiring a software engineer? Let's talk.",
   links: [
@@ -349,6 +343,7 @@ export const contact = {
         placeholder: "Jane Doe",
         type: "text" as const,
         required: true,
+        autoComplete: "name",
       },
       {
         name: "email" as const,
@@ -356,6 +351,7 @@ export const contact = {
         placeholder: "jane@studio.com",
         type: "email" as const,
         required: true,
+        autoComplete: "email",
       },
       {
         name: "subject" as const,
@@ -363,6 +359,7 @@ export const contact = {
         placeholder: "Product, feature, or system idea",
         type: "text" as const,
         required: false,
+        autoComplete: "off",
       },
       {
         name: "message" as const,
@@ -370,9 +367,10 @@ export const contact = {
         placeholder: "What are we building, and why does it matter?",
         type: "textarea" as const,
         required: true,
+        autoComplete: "off",
       },
     ],
-    note: "I will get back to you really soon!",
+    note: "I aim to reply within 1–2 business days.",
     submit: "Send message",
   },
 } as const;
