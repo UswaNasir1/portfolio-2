@@ -103,9 +103,13 @@ Documented also in `AUDIT.md` (H4).
    `Full Stack Software Engineer | TypeScript, React, Node.js, NestJS | Turku, Finland`
 7. Put `https://uswanasir.com` on LinkedIn and GitHub profile websites.
 
+## Certificates
+
+Dean’s List and hackathon certificates currently open as Google Drive links from the Education and Achievements sections. Prefer self-hosting the PDFs later under `public/certificates/` and updating the URLs in `src/data/content.ts`.
+
 ## Audit
 
-See **`AUDIT.md`** for the pre-redesign issue list and fix status.
+See **`AUDIT.md`** for the pre-redesign issue list, fix status, and the **Follow-up** section.
 
 ## License
 

@@ -1,5 +1,4 @@
 import { about } from "@/data/content";
-import { cn } from "@/lib/utils";
 
 export function About() {
   return (
@@ -14,31 +13,35 @@ export function About() {
         </p>
         <h2
           id="about-heading"
-          className="heading-display max-w-3xl text-3xl md:text-5xl"
+          className="heading-display max-w-4xl text-3xl md:text-5xl"
         >
           {about.heading}
         </h2>
-        <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
-          {about.body}
-        </p>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {about.pillars.map((pillar) => (
-            <article
-              key={pillar.title}
-              className={cn(
-                "rounded-card border border-border p-6 transition hover:-translate-y-1 hover:shadow-lift",
-                pillar.tone === "yellow" ? "bg-yellow" : "bg-surface",
-              )}
-            >
-              <h3 className="font-display text-xl font-bold tracking-display">
-                {pillar.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink/80">
-                {pillar.description}
-              </p>
-            </article>
-          ))}
+        <div className="mt-10 grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-12">
+          <p className="max-w-xl text-base leading-relaxed text-muted md:text-lg">
+            {about.body}
+          </p>
+
+          <dl className="rounded-card border border-border bg-surface p-5 sm:p-6">
+            {about.facts.map((fact, index) => (
+              <div
+                key={fact.label}
+                className={
+                  index === 0
+                    ? "flex flex-col gap-1 py-3 first:pt-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                    : "flex flex-col gap-1 border-t border-border py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 last:pb-0"
+                }
+              >
+                <dt className="shrink-0 text-[13px] font-semibold uppercase tracking-label text-muted">
+                  {fact.label}
+                </dt>
+                <dd className="text-left text-sm font-bold text-ink sm:text-right sm:text-base">
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
