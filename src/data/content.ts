@@ -41,7 +41,7 @@ export const navLinks = [
 ] as const;
 
 export const hero = {
-  availability: "Available for new work · Turku, Finland · Remote",
+  availability: "Available for new work · Finland · EU · Remote",
   name: "Uswa Nasir",
   subtitleBefore: "Full stack software engineer building",
   subtitleHighlight: "fast, reliable",
