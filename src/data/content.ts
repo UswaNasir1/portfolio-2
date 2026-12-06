@@ -3,7 +3,7 @@ export const siteConfig = {
   url: "https://uswanasir.com",
   title: "Uswa Nasir | Full Stack Software Engineer in Turku, Finland",
   description:
-    "Full stack software engineer in Turku, Finland. TypeScript, React, Node.js and NestJS. Open to remote and on-site roles. Nearly 3 years of production experience.",
+    "Full stack software engineer in Turku, Finland. TypeScript, React, Node.js and NestJS. Open to remote and on-site roles. 3+ years of production experience.",
   locale: "en_US",
   email: "uswanasirofficial9@gmail.com",
   jobTitle: "Full Stack Software Engineer",
@@ -41,17 +41,17 @@ export const navLinks = [
 ] as const;
 
 export const hero = {
-  availability: "Available for new work · Turku, Finland · Remote",
+  availability: "Available for new work · Finland · EU · Remote",
   name: "Uswa Nasir",
   subtitleBefore: "Full stack software engineer building",
   subtitleHighlight: "fast, reliable",
   subtitleAfter: "web apps.",
   paragraph:
-    "Nearly 3 years shipping TypeScript, React, Node.js and NestJS products. Now researching LLM coding agents at the University of Turku.",
+    "3+ years shipping TypeScript, React, Node.js and NestJS products. Now researching LLM coding agents at the University of Turku.",
   primaryCta: { label: "Email me", href: `mailto:${siteConfig.email}` },
   secondaryCta: { label: "See experience", href: "#experience" },
   stats: [
-    { value: "~3 yrs", label: "Building production web apps." },
+    { value: "3+ yrs", label: "Building production web apps." },
     { value: "30%", label: "Faster deployments I delivered." },
     {
       value: "1st place",

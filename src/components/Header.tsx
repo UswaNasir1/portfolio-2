@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
 import { navLinks, siteConfig } from "@/data/content";
+import { scrollToId } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -13,6 +14,8 @@ export function Header() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 12);
+      const header = document.querySelector("header");
+      const offset = (header?.getBoundingClientRect().height ?? 72) + 24;
       const positions: { id: string; top: number }[] = [];
       for (const link of navLinks) {
         const el = document.getElementById(link.id);
@@ -21,7 +24,7 @@ export function Header() {
         }
       }
       const current = positions
-        .filter((p) => p.top <= 120)
+        .filter((p) => p.top <= offset)
         .sort((a, b) => b.top - a.top)[0];
       setActive(current?.id ?? "");
     };
@@ -38,6 +41,13 @@ export function Header() {
     };
   }, [open]);
 
+  const goTo = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    event.preventDefault();
+    setOpen(false);
+    scrollToId(id);
+    window.history.replaceState(null, "", `#${id}`);
+  };
+
   return (
     <header
       className={cn(
@@ -49,8 +59,9 @@ export function Header() {
     >
       <div className="container-site flex h-16 items-center justify-between md:h-[72px]">
         <a
-          href="#main-content"
+          href="#top"
           className="font-display text-sm font-bold uppercase tracking-[0.06em] text-ink"
+          onClick={(e) => goTo(e, "top")}
         >
           {siteConfig.name}
         </a>
@@ -60,6 +71,7 @@ export function Header() {
             <a
               key={link.id}
               href={`#${link.id}`}
+              onClick={(e) => goTo(e, link.id)}
               className={cn(
                 "inline-flex min-h-11 items-center text-sm font-medium transition-colors",
                 active === link.id ? "text-ink" : "text-muted hover:text-ink",
@@ -93,11 +105,11 @@ export function Header() {
               <a
                 key={link.id}
                 href={`#${link.id}`}
+                onClick={(e) => goTo(e, link.id)}
                 className={cn(
                   "rounded-xl px-3 py-3 text-base font-medium",
                   active === link.id ? "bg-soft text-ink" : "text-muted",
                 )}
-                onClick={() => setOpen(false)}
               >
                 {link.label}
               </a>
