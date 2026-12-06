@@ -2,7 +2,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import emailjs from "@emailjs/browser";
-import { Github, Linkedin, Mail, MapPin, type LucideIcon } from "lucide-react";
+import { Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
 import { contact } from "@/data/content";
 import { emailConfig, isContactEmailConfigured } from "@/lib/email";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,6 @@ const contactIcons: Record<(typeof contact.links)[number]["label"], LucideIcon> 
     Email: Mail,
     LinkedIn: Linkedin,
     GitHub: Github,
-    Location: MapPin,
   };
 
 type FormState = {

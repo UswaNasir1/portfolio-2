@@ -343,11 +343,6 @@ export const contact = {
       value: "github.com/UswaNasir1",
       href: siteConfig.socials.github,
     },
-    {
-      label: "Location",
-      value: "Turku, Finland · Remote",
-      href: null,
-    },
   ],
   form: {
     fields: [
