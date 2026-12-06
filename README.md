@@ -1,70 +1,112 @@
-# Getting Started with Create React App
+# Uswa Nasir — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio for **Uswa Nasir**, Full Stack Software Engineer in Turku, Finland.  
+Live site: [https://uswanasir.com](https://uswanasir.com)
 
-## Available Scripts
+Built with **Next.js (App Router)**, TypeScript, Tailwind CSS. Pages are **statically generated** so content is readable with JavaScript disabled.
 
-In the project directory, you can run:
+## Stack
 
-### `npm start`
+- Next.js 15 + React 19 + TypeScript (strict)
+- Tailwind CSS (A11 light design system)
+- `next/font`: Bricolage Grotesque + Inter
+- EmailJS for the contact form (same service as before)
+- Deploy: Vercel (recommended) or Netlify
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Setup
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm install
+cp .env.example .env.local
+# fill NEXT_PUBLIC_EMAILJS_* values
+npm run dev
+```
 
-### `npm test`
+Open [http://localhost:3000](http://localhost:3000).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Scripts
 
-### `npm run build`
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Local development |
+| `npm run build` | Production SSG build |
+| `npm start` | Serve production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run format` | Prettier |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Environment variables
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Copy `.env.example` → `.env.local` (never commit `.env` / `.env.local`).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Variable | Purpose |
+|----------|---------|
+| `NEXT_PUBLIC_EMAILJS_SERVICE_ID` | EmailJS service ID |
+| `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | Contact form template ID |
+| `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | EmailJS public key |
+| `NEXT_PUBLIC_SITE_URL` | Optional; defaults to `https://uswanasir.com` |
 
-### `npm run eject`
+These map 1:1 from the old CRA `REACT_APP_EMAILJS_*` values. Payload fields are unchanged: `from_name`, `from_email`, `subject`, `message`, `timestamp`, `page_url`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Editing content
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+All copy lives in **`src/data/content.ts`**. Components only render that data. Update experience, skills, achievements, etc. there, then rebuild.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Design tokens
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Defined as CSS variables in `src/app/globals.css` and Tailwind theme:
 
-## Learn More
+- Ground `#F6F5F1`, Surface `#FFFFFF`, Ink `#1C1B1A`, Muted `#5E5B55`
+- Accent orange `#E85D3F` (always use **ink** text on orange, never white)
+- Accent yellow `#FFE45E`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Deploy
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Vercel (recommended)
 
-### Code Splitting
+1. Push the `redesign` branch (or merge to `main`).
+2. Import the repo in [vercel.com](https://vercel.com).
+3. Add the `NEXT_PUBLIC_EMAILJS_*` env vars.
+4. Framework preset: Next.js. Build: `npm run build`.
+5. Assign custom domain `uswanasir.com` (+ `www`).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Netlify
 
-### Analyzing the Bundle Size
+This repo includes `netlify.toml` that sets:
+- Build command: `npm run build`
+- Publish directory: `.next`
+- Plugin: `@netlify/plugin-nextjs`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Set the same `NEXT_PUBLIC_EMAILJS_*` env vars in Site settings → Environment variables.  
+If the Netlify UI still shows publish directory `build` (old CRA setting), the `netlify.toml` file overrides it.
 
-### Making a Progressive Web App
+### Domain / DNS (canonical)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+**Canonical domain:** `https://uswanasir.com`
 
-### Advanced Configuration
+If you still own `uswa.dev` (or any other domain):
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+1. In DNS, point that domain to the same host (Vercel/Netlify).
+2. In the host dashboard, add the domain and enable a **permanent 301 redirect** to `https://uswanasir.com`.
+3. Do not serve duplicate content on both hosts.
 
-### Deployment
+Documented also in `AUDIT.md` (H4).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## SEO checklist (after deploy)
 
-### `npm run build` fails to minify
+1. [Google Search Console](https://search.google.com/search-console) — add `uswanasir.com`, verify, submit `https://uswanasir.com/sitemap.xml`.
+2. [Bing Webmaster Tools](https://www.bing.com/webmasters) — same sitemap.
+3. [Rich Results Test](https://search.google.com/test/rich-results) — Person / WebSite JSON-LD.
+4. LinkedIn share preview — paste `https://uswanasir.com` (or re-add Featured link to refresh cache).
+5. Facebook Sharing Debugger / Twitter Card Validator for OG image.
+6. Update LinkedIn headline to:  
+   `Full Stack Software Engineer | TypeScript, React, Node.js, NestJS | Turku, Finland`
+7. Put `https://uswanasir.com` on LinkedIn and GitHub profile websites.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Audit
+
+See **`AUDIT.md`** for the pre-redesign issue list and fix status.
+
+## License
+
+Private portfolio site. All rights reserved.

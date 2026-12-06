@@ -1,1 +1,5 @@
-/*    /index.html   200
+﻿# Netlify: force apex canonical host
+https://www.uswanasir.com/*  https://uswanasir.com/:splat  301!
+# Optional: if uswa.dev is also pointed at this Netlify site
+https://uswa.dev/*            https://uswanasir.com/:splat  301!
+https://www.uswa.dev/*        https://uswanasir.com/:splat  301!
