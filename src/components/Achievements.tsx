@@ -56,6 +56,28 @@ export function Achievements() {
                 >
                   {item.description}
                 </p>
+
+                {item.links.length > 0 ? (
+                  <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+                    {item.links.map((link) => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={cn(
+                            "text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
+                            dark
+                              ? "text-yellow hover:text-white focus-visible:outline-yellow"
+                              : "text-ink hover:text-accent focus-visible:outline-accent",
+                          )}
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </article>
             );
           })}

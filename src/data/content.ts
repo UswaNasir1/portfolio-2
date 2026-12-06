@@ -64,23 +64,15 @@ export const hero = {
 export const about = {
   number: "01",
   label: "About",
-  heading: "Systems that scale, shipped end to end.",
-  body: "I build across frontend, backend and DevOps, from React interfaces to secure NestJS APIs and Kubernetes deployments. I speak English fluently (IELTS 8.0) and some Finnish.",
-  pillars: [
+  heading: "Building production web apps. Researching coding agents.",
+  body: "I build across frontend, backend and DevOps, from React interfaces to secure NestJS APIs and Kubernetes deployments. Today I'm an MSc student at the University of Turku, researching LLM-based coding agents that resolve code review comments.",
+  facts: [
+    { label: "Based in", value: "Turku, Finland · Remote OK" },
+    { label: "Studying", value: "MSc ICT, Software Engineering" },
+    { label: "Core stack", value: "TypeScript · React · Node.js · NestJS" },
     {
-      title: "Systems thinking",
-      description: "Architectures that scale and evolve cleanly.",
-      tone: "surface" as const,
-    },
-    {
-      title: "Performance first",
-      description: "Lower latency, faster deploys, better UX.",
-      tone: "yellow" as const,
-    },
-    {
-      title: "End-to-end ownership",
-      description: "From UI to infrastructure, I ship it all.",
-      tone: "surface" as const,
+      label: "Languages",
+      value: "English (IELTS 8.0) · Finnish (basic)",
     },
   ],
 } as const;
@@ -94,27 +86,37 @@ export const achievements = {
       title: "1st place · 2026",
       org: "Bayer Challenge, Since AI Hackathon",
       description:
-        "Built BuildLess, an AI analytics web app, with Gemini AI and Next.js.",
+        "Built BuildLess, an AI analytics web app, with Gemini AI and Next.js. Live in production.",
       tone: "ink" as const,
+      links: [
+        { label: "Visit BuildLess ↗", href: "https://buildless.live" },
+        {
+          label: "Certificate ↗",
+          href: "https://drive.google.com/file/d/10Rt3dXbd0PFzzCs1iuAOKIt6cAsU5472/view?usp=drive_link",
+        },
+      ],
     },
     {
       title: "3rd place · 2023",
       org: "Mobile App Development, NaSCon",
       description: "National university competition, Pakistan.",
       tone: "surface" as const,
+      links: [],
     },
     {
       title: "Leadership",
       org: "Lead, Women in Computing, FAST",
-      description: "Mentored 8 teams and ran national-level events.",
+      description:
+        "Mentored 8 teams and managed national-level events.",
       tone: "surface" as const,
+      links: [],
     },
   ],
 } as const;
 
 export const skills = {
   number: "03",
-  label: "Tech",
+  label: "Skills",
   heading: "Tech stack.",
   ticker: [
     "TypeScript",
@@ -218,10 +220,11 @@ export const experience = {
       metricLabel: "faster deployments",
       tone: "ink" as ExperienceTone,
       bullets: [
-        "Built features across 4 production apps with React, TypeScript, NestJS and GraphQL.",
-        "Designed shared access-control modules adopted by all 4 apps; added OAuth, Keycloak and RBAC.",
-        "Deployed to Kubernetes and Azure via ArgoCD with GitHub Actions and AWS pipelines.",
+        "Built end-to-end features across 4 production apps with React, TypeScript, NestJS and GraphQL.",
+        "Designed shared access-control modules adopted by all 4 apps, replacing duplicated permission code.",
+        "Built auth with Microsoft Identity Provider, Keycloak, OAuth and RBAC and unit-tested all APIs with Jest.",
         "Added Redis caching and Sentry, Grafana and Prometheus monitoring.",
+        "Cut deployment time 30% with GitHub Actions and AWS pipelines and deployed to Kubernetes and Azure via ArgoCD.",
       ],
     },
     {
@@ -230,12 +233,11 @@ export const experience = {
       company: "Zones LLC",
       location: "Remote, US",
       period: "Sep – Dec 2023",
-      // Résumé metric unclear — using label per redesign brief
-      metric: "Frontend refactor",
-      metricLabel: "React + API integrations",
+      metric: "↓",
+      metricLabel: "duplicated logic",
       tone: "yellow" as ExperienceTone,
       bullets: [
-        "Refactored React components and API integrations for a faster, simpler frontend.",
+        "Refactored React components and API integrations for better responsiveness and less complexity.",
         "Fixed production issues and built reusable backend modules.",
       ],
     },
@@ -246,38 +248,38 @@ export const experience = {
       location: "Remote, US",
       period: "Jul – Sep 2023",
       metric: "400+",
-      metricLabel: "Cypress tests",
+      metricLabel: "Cypress tests across 4 apps",
       tone: "orange" as ExperienceTone,
       bullets: [
         "Built dashboards and data exports with Node.js and React.",
-        "Prepared Azure Data Factory, Databricks and a RAG pipeline for an AI recommender.",
+        "Prepared Azure Data Factory, Databricks and a RAG pipeline for an AI recommendation system.",
       ],
     },
     {
       id: "bitnine",
       role: "Backend Developer",
       company: "Bitnine Global Inc.",
-      location: "Seoul, Remote",
+      location: "Seoul (Remote)",
       period: "Jan – Jul 2023",
       metric: "150+",
       metricLabel: "PostgreSQL extensions",
       tone: "surface" as ExperienceTone,
       bullets: [
-        "Built Oracle-compatibility extensions, including encryption and encoding.",
-        "Optimized schemas, indexes and queries across GraphQL and REST APIs.",
+        "Built 150+ PostgreSQL extensions for Oracle compatibility, encryption, and encoding and decoding.",
+        "Optimized schemas, indexing and queries across GraphQL and REST APIs.",
       ],
     },
     {
       id: "devden",
       role: "Junior Software Developer",
       company: "DevDen",
-      location: "Faisalabad, Pakistan",
+      location: "Faisalabad",
       period: "Sep – Dec 2022",
       metric: "0→1",
       metricLabel: "hotel management module",
       tone: "surface" as ExperienceTone,
       bullets: [
-        "Built Ruby on Rails microservices and the module from scratch, automating manual client workflows.",
+        "Built Ruby on Rails microservices and a hotel management module from scratch.",
       ],
     },
   ],
@@ -293,18 +295,22 @@ export const education = {
       school: "University of Turku, Finland",
       degree: "MSc ICT, Software Engineering",
       period: "Aug 2025 – Present",
-      honor: "Dean's List 2026",
+      honor: "Dean's List Honors 2026",
+      certificateUrl:
+        "https://drive.google.com/file/d/1CA9KdwZ8ObgWFS3cfsfGHL2e4esTD8st/view?usp=sharing",
       description:
-        "Researching LLM coding agents that resolve code review comments.",
+        "Researching LLM-based coding agents that autonomously resolve code review comments.",
     },
     {
       id: "fast",
       school: "FAST National University, Pakistan",
       degree: "BSc Computer Science",
       period: "2023",
-      honor: "Dean's List ×3",
+      honor: "Dean's List · 3 semesters",
+      certificateUrl:
+        "https://drive.google.com/file/d/1LEOogNS4-CJ2pGKLl_BwvutcS72Ed1OM/view?usp=sharing",
       description:
-        "Final project: distributed recommender engine, 50,000+ records.",
+        "Final project: distributed recommender engine with real-time sentiment scoring (50,000+ records).",
     },
   ],
 } as const;

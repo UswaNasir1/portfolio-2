@@ -103,3 +103,42 @@ Design mock shows metric **“4”** (apps). Spec asked to confirm against résu
 5. Port EmailJS contact form  
 6. A11y + motion + README  
 7. `npm run build` / lint / typecheck; commit; final report  
+
+---
+
+## Follow-up (CV accuracy + About layout) — 2026-12-06
+
+Compared live `redesign` code to the follow-up brief. CV is source of truth. Design system unchanged.
+
+| # | Area | Status before | Action |
+|---|------|---------------|--------|
+| 1 | About pillars + copy | **DIFFERS** — 3 generic pillar cards; heading “Systems that scale…” | Replace with 2-column layout: body copy + facts card (Based in / Studying / Core stack / Languages) |
+| 2 | Education Dean’s List + certificates | **DIFFERS** — soft badge, no certificate links; honor/copy slightly off | Yellow badges + Certificate ↗ Drive links; CV wording |
+| 3 | Achievements links | **DIFFERS** — Bayer card had no live/certificate links; missing “Live in production.” | Add BuildLess + Certificate links; keep NaSCon + WiC |
+| 4 | Experience vs CV | **DIFFERS** — SE bullets incomplete; SAE metric was “Frontend refactor”; AE metric label thin | Align bullets/metrics to CV; SAE metric `↓` / “duplicated logic”; no “Current” |
+| 5 | Unsupported claims / skills / gimmicks | **ALREADY OK** — no Terraform/Helm/JavaFX/Bootstrap/PHP/Postman/JUnit/LangChain; no résumé/phone; no Role 01/5 / PT clock / uswa.dev in UI; section numbers 01–06; “nearly 3 years” in hero | No content purge needed beyond experience wording |
+| 6 | Contact form | **ALREADY OK** — EmailJS + fields + note + Send message | Leave unchanged |
+| 7 | Domain | **ALREADY OK** in metadata/JSON-LD/sitemap/footer (`uswanasir.com`). README still *documents* uswa.dev→apex redirect (intentional) | Keep README redirect note |
+
+### Still missing from CV (if present on CV but not on site)
+
+- Exact company logos / employment letters (not requested for the page).
+- Self-hosted certificate PDFs under `/public/certificates` (Drive links used for now; recommend later).
+- Any CV items beyond the follow-up list were not added (no invented facts).
+
+### Changed in this follow-up
+
+- `src/data/content.ts` — about, achievements links, education certificates, experience bullets/metrics
+- `src/components/About.tsx` — facts card layout
+- `src/components/Education.tsx` — yellow badges + certificate links
+- `src/components/Achievements.tsx` — external links with focus styles
+- `README.md` — note to self-host certificate PDFs later
+
+### Verification (follow-up)
+
+- `npm run typecheck` — pass  
+- `npm run lint` — pass (0 warnings)  
+- `npm run build` — pass  
+- Repo search: no pillars, résumé/phone, Terraform/Helm/etc., “Current”, or `uswa.dev` in `src/`  
+- Lighthouse: re-run on deploy preview / production after merge (local Chrome Lighthouse not run in this pass)
+
