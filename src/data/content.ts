@@ -384,7 +384,7 @@ export const contact = {
         autoComplete: "off",
       },
     ],
-    note: "I aim to reply within 1–2 business days.",
+    note: "",
     submit: "Send message",
   },
 } as const;

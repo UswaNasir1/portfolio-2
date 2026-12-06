@@ -251,7 +251,9 @@ export function Contact() {
                 </div>
               ))}
 
-              <p className="mt-5 text-sm text-ground/55">{contact.form.note}</p>
+              {contact.form.note ? (
+                <p className="mt-5 text-sm text-ground/55">{contact.form.note}</p>
+              ) : null}
 
               <div
                 role="status"
