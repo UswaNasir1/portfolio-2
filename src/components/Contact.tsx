@@ -129,30 +129,42 @@ export function Contact() {
                 {contact.heading}
               </h2>
 
-              <ul className="mt-10 space-y-5">
+              <ul className="mt-8 space-y-3">
                 {contact.links.map((link) => {
                   const Icon = contactIcons[link.label];
+                  const body = (
+                    <>
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 text-yellow">
+                        <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-xs font-semibold uppercase tracking-label text-white/45">
+                          {link.label}
+                        </span>
+                        <span className="mt-0.5 block truncate text-base font-medium text-white">
+                          {link.value}
+                        </span>
+                      </span>
+                    </>
+                  );
+
                   return (
                     <li key={link.label}>
-                      <a
-                        href={link.href ?? undefined}
-                        className="group flex items-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow"
-                        {...(link.href?.startsWith("http")
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                      >
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-yellow text-ink transition group-hover:scale-105 group-hover:bg-accent">
-                          <Icon size={18} strokeWidth={2} aria-hidden="true" />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-[13px] font-semibold uppercase tracking-label text-white/50">
-                            {link.label}
-                          </span>
-                          <span className="mt-1 block break-all font-display text-lg font-bold tracking-display text-white transition group-hover:text-yellow sm:text-xl">
-                            {link.value}
-                          </span>
-                        </span>
-                      </a>
+                      {link.href ? (
+                        <a
+                          href={link.href}
+                          className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5 transition hover:border-yellow/40 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow"
+                          {...(link.href.startsWith("http")
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
+                        >
+                          {body}
+                        </a>
+                      ) : (
+                        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5">
+                          {body}
+                        </div>
+                      )}
                     </li>
                   );
                 })}
