@@ -60,28 +60,32 @@ export const hero = {
   ],
 } as const;
 
-export const atAGlance = [
-  {
-    label: "Now",
-    value: "MSc ICT, Software Engineering · University of Turku",
-    tone: "ink" as const,
-  },
-  {
-    label: "Researching",
-    value: "LLM coding agents that resolve code review comments",
-    tone: "surface" as const,
-  },
-  {
-    label: "Previously",
-    value: "Software Engineer · Zones LLC, 2023 – 2025",
-    tone: "surface" as const,
-  },
-  {
-    label: "Open to",
-    value: "Remote and on-site roles",
-    tone: "yellow" as const,
-  },
-] as const;
+export const atAGlance = {
+  label: "At a glance",
+  heading: "Where things stand.",
+  items: [
+    {
+      label: "Now",
+      value: "MSc ICT, Software Engineering · University of Turku",
+      tone: "ink" as const,
+    },
+    {
+      label: "Researching",
+      value: "LLM coding agents that resolve code review comments",
+      tone: "surface" as const,
+    },
+    {
+      label: "Previously",
+      value: "Software Engineer · Zones LLC, 2023 – 2025",
+      tone: "surface" as const,
+    },
+    {
+      label: "Open to",
+      value: "Remote and on-site roles",
+      tone: "yellow" as const,
+    },
+  ],
+} as const;
 
 export const achievements = {
   number: "01",
@@ -110,11 +114,21 @@ export const achievements = {
       links: [],
     },
     {
-      title: "Leadership",
-      org: "Lead, Women in Computing, FAST",
-      description: "Mentored 8 teams and managed national-level events.",
+      title: "Academic excellence",
+      org: "Dean's List · University of Turku & FAST",
+      description:
+        "Dean's List Honors 2026 at University of Turku (MSc ICT), and Dean's List for 3 semesters at FAST (BSc Computer Science).",
       tone: "surface" as const,
-      links: [],
+      links: [
+        {
+          label: "UTU certificate ↗",
+          href: "https://drive.google.com/file/d/1CA9KdwZ8ObgWFS3cfsfGHL2e4esTD8st/view?usp=sharing",
+        },
+        {
+          label: "FAST certificate ↗",
+          href: "https://drive.google.com/file/d/1LEOogNS4-CJ2pGKLl_BwvutcS72Ed1OM/view?usp=sharing",
+        },
+      ],
     },
   ],
 } as const;
@@ -329,11 +343,6 @@ export const contact = {
       value: "github.com/UswaNasir1",
       href: siteConfig.socials.github,
     },
-    {
-      label: "Location",
-      value: "Turku, Finland · Remote",
-      href: null,
-    },
   ],
   form: {
     fields: [
@@ -370,7 +379,7 @@ export const contact = {
         autoComplete: "off",
       },
     ],
-    note: "I aim to reply within 1–2 business days.",
+    note: "",
     submit: "Send message",
   },
 } as const;
