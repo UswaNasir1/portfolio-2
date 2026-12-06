@@ -114,11 +114,21 @@ export const achievements = {
       links: [],
     },
     {
-      title: "Leadership",
-      org: "Lead, Women in Computing, FAST",
-      description: "Mentored 8 teams and managed national-level events.",
+      title: "Academic excellence",
+      org: "Dean's List · University of Turku & FAST",
+      description:
+        "Dean's List Honors 2026 in the MSc ICT programme at the University of Turku, and Dean's List across 3 semesters during the BSc Computer Science at FAST National University.",
       tone: "surface" as const,
-      links: [],
+      links: [
+        {
+          label: "UTU certificate ↗",
+          href: "https://drive.google.com/file/d/1CA9KdwZ8ObgWFS3cfsfGHL2e4esTD8st/view?usp=sharing",
+        },
+        {
+          label: "FAST certificate ↗",
+          href: "https://drive.google.com/file/d/1LEOogNS4-CJ2pGKLl_BwvutcS72Ed1OM/view?usp=sharing",
+        },
+      ],
     },
   ],
 } as const;
