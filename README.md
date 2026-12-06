@@ -72,9 +72,13 @@ Defined as CSS variables in `src/app/globals.css` and Tailwind theme:
 
 ### Netlify
 
-1. Build command: `npm run build`
-2. Publish directory: `.next` is not used directly — use the **@netlify/plugin-nextjs** (Essential Next.js plugin).
-3. Set the same env vars in Site settings → Environment variables.
+This repo includes `netlify.toml` that sets:
+- Build command: `npm run build`
+- Publish directory: `.next`
+- Plugin: `@netlify/plugin-nextjs`
+
+Set the same `NEXT_PUBLIC_EMAILJS_*` env vars in Site settings → Environment variables.  
+If the Netlify UI still shows publish directory `build` (old CRA setting), the `netlify.toml` file overrides it.
 
 ### Domain / DNS (canonical)
 
